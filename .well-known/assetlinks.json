@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.threelgames.hotelnumbers",
+      "sha256_cert_fingerprints": [
+        "A8:4B:8E:D6:B2:09:FE:60:1E:C5:4B:D9:1E:2C:94:7C:32:23:26:0B:91:1B:CA:12:DB:96:45:54:0C:46:5F:8E"
+      ]
+    }
+  }
+]
