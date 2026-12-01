@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "KL32VT7GG5.com.threelgames.hotelnumbers",
+        "appIDs": ["KL32VT7GG5.com.threelgames.hotelnumbers"],
+        "paths": ["/sfida/*"],
+        "components": [{ "/": "/sfida/*", "comment": "Weekly challenge shared from the game" }]
+      }
+    ]
+  }
+}
