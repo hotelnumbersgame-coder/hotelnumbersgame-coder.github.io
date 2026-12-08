@@ -46,7 +46,7 @@
 
   /* apertura */
   .hero { position: relative; color: #fff; overflow: hidden; background: var(--teal); }
-  .hero::before { content: ""; position: absolute; inset: 0; background: url(img/hero.webp) center 62% / cover no-repeat; opacity: .8; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: url(img/hero.webp) center 55% / cover no-repeat; opacity: .8; }
   .hero::after { content: ""; position: absolute; inset: 0;
                  background: linear-gradient(180deg, rgba(14,40,49,.78) 0%, rgba(14,40,49,.55) 50%, rgba(23,63,76,.97) 100%); }
   .hero .wrap { position: relative; z-index: 2; padding-top: 110px; padding-bottom: 72px; text-align: center; }
@@ -175,7 +175,7 @@
       <h2 data-t="storyTitle">L'Hotel Faro, a una strada dal mare</h2>
       <p data-t="story1">Nel 1971 mio nonno Lorenzo aprì un piccolo hotel a Portigliola, in Calabria, a una strada dal mar Ionio. Lo chiamò Faro. All'inizio era tutto bianco, e intorno c'era poco altro.</p>
       <p data-t="story2">Il nonno era maestro di matematica alle elementari. In hotel faceva di tutto, dall'elettricista all'idraulico, e con la nonna Tita lo mandava avanti. I clienti arrivavano come ospiti e ripartivano amici.</p>
-      <p data-t="story3">Hotel Numbers nasce da lì: i numeri del maestro e l'hotel di famiglia, che nel gioco rimetti a nuovo stanza dopo stanza. Ogni tanto arriva il nonno e racconta qualcosa di quella stanza.</p>
+      <p data-t="story3">Hotel Numbers nasce da lì: i numeri del maestro e l'hotel di famiglia, che nel gioco rimetti a nuovo stanza dopo stanza. A ogni stanza finita il nonno ti manda una cartolina con un suo ricordo di quella stanza.</p>
       <div class="sign"><img src="img/leo.webp" alt="" width="54" height="54"><span data-t="storySign">Leo, il nipote</span></div>
     </div>
     <figure>
@@ -187,14 +187,15 @@
 
 <section class="play">
   <div class="wrap two">
-    <div class="shot"><img src="img/plancia.webp" alt="" width="760" height="955" loading="lazy"></div>
+    <div class="shot"><img id="boardShot" src="img/plancia_it.webp" alt="" width="720" height="1571" loading="lazy"></div>
     <div>
       <p class="eyebrow" data-t="playEyebrow">Come si gioca</p>
       <h2 data-t="playTitle">Ogni ospite chiede un numero</h2>
       <ul class="points">
         <li><div class="n">1</div><div><strong data-t="p1t">Somma le tessere</strong><span data-t="p1">Unisci le tessere vicine per comporre il numero dell'ospite e servirlo, prima di finire le mosse.</span></div></li>
         <li><div class="n">2</div><div><strong data-t="p2t">Pensa una mossa in più</strong><span data-t="p2">Le regole sono semplici, ma la strada migliore non è mai quella ovvia. Un livello dura pochi minuti.</span></div></li>
-        <li><div class="n">3</div><div><strong data-t="p3t">Restaura l'Hotel Faro</strong><span data-t="p3">Con le monete che guadagni rimetti a nuovo reception, bar, camere e cucina, nell'ordine che scegli tu.</span></div></li>
+        <li><div class="n">3</div><div><strong data-t="p3t">Restaura l'Hotel Faro</strong><span data-t="p3">Con le monete che guadagni rimetti a nuovo 20 stanze, dalla lobby al campo da tennis. Ogni restauro ne sblocca di nuovi.</span></div></li>
+        <li><div class="n">4</div><div><strong data-t="p4t">Una sfida al giorno</strong><span data-t="p4">Ogni settimana 7 sfide gratis, una al giorno, con un ospite speciale.</span></div></li>
       </ul>
     </div>
   </div>
@@ -203,12 +204,16 @@
 <section class="rooms">
   <div class="wrap">
     <h2 data-t="roomsTitle">Stanza dopo stanza</h2>
-    <p class="sub" data-t="roomsSub">Alcune stanze dell'Hotel Faro come diventano nel gioco.</p>
+    <p class="sub" data-t="roomsSub">Alcune delle 20 stanze dell'Hotel Faro, come diventano nel gioco.</p>
     <div class="gallery">
-      <figure><img src="img/stanza_ristorante.webp" alt="" width="560" height="700" loading="lazy"><figcaption data-t="r1">Il ristorante</figcaption></figure>
-      <figure><img src="img/stanza_camera.webp" alt="" width="560" height="700" loading="lazy"><figcaption data-t="r2">Una camera</figcaption></figure>
-      <figure><img src="img/stanza_salotto.webp" alt="" width="560" height="700" loading="lazy"><figcaption data-t="r3">Il salotto</figcaption></figure>
-      <figure><img src="img/stanza_bar.webp" alt="" width="560" height="700" loading="lazy"><figcaption data-t="r4">Il bar</figcaption></figure>
+      <figure><img src="img/stanza_reception.webp" alt="" width="560" height="840" loading="lazy"><figcaption data-t="r1">Reception</figcaption></figure>
+      <figure><img src="img/stanza_ristorante.webp" alt="" width="560" height="840" loading="lazy"><figcaption data-t="r2">Sala ristorante</figcaption></figure>
+      <figure><img src="img/stanza_divani.webp" alt="" width="560" height="840" loading="lazy"><figcaption data-t="r3">Area divani</figcaption></figure>
+      <figure><img src="img/stanza_camera_lusso.webp" alt="" width="560" height="840" loading="lazy"><figcaption data-t="r4">Camera lusso</figcaption></figure>
+      <figure><img src="img/stanza_bagno_lusso.webp" alt="" width="560" height="840" loading="lazy"><figcaption data-t="r5">Bagno lusso</figcaption></figure>
+      <figure><img src="img/stanza_balcone.webp" alt="" width="560" height="840" loading="lazy"><figcaption data-t="r6">Balcone con tavolini</figcaption></figure>
+      <figure><img src="img/stanza_giardino.webp" alt="" width="560" height="840" loading="lazy"><figcaption data-t="r7">Giardino sul retro</figcaption></figure>
+      <figure><img src="img/stanza_tennis.webp" alt="" width="560" height="840" loading="lazy"><figcaption data-t="r8">Campo da tennis</figcaption></figure>
     </div>
   </div>
 </section>
@@ -279,20 +284,21 @@ var BREVO_FORM_URL = "https://540be477.sibforms.com/serve/MUIFAP4fASIVSypEvxgTF8
 var T = {
   it: {
     confTitle: "Iscrizione confermata!", confText: "Grazie, sei nella lista. Ti scrivo appena il gioco è pronto.",
-    r1: "Il ristorante", r2: "Una camera", r3: "Il salotto", r4: "Il bar",
+    r1: "Reception", r2: "Sala ristorante", r3: "Area divani", r4: "Camera lusso", r5: "Bagno lusso", r6: "Balcone con tavolini", r7: "Giardino sul retro", r8: "Campo da tennis",
     heroTitle: "Un puzzle di numeri per rimettere a nuovo <em>l'hotel di mio nonno</em>",
     heroLead: "Somme facili che però fanno pensare, un livello alla volta. E a ogni livello l'Hotel Faro torna un po' più bello.",
     heroCta: "Avvisami quando esce", heroSoon: "In arrivo su iPhone e Android · gratis",
     storyEyebrow: "Una storia vera", storyTitle: "L'Hotel Faro, a una strada dal mare",
     story1: "Nel 1971 mio nonno Lorenzo aprì un piccolo hotel a Portigliola, in Calabria, a una strada dal mar Ionio. Lo chiamò Faro. All'inizio era tutto bianco, e intorno c'era poco altro.",
     story2: "Il nonno era maestro di matematica alle elementari. In hotel faceva di tutto, dall'elettricista all'idraulico, e con la nonna Tita lo mandava avanti. I clienti arrivavano come ospiti e ripartivano amici.",
-    story3: "Hotel Numbers nasce da lì: i numeri del maestro e l'hotel di famiglia, che nel gioco rimetti a nuovo stanza dopo stanza. Ogni tanto arriva il nonno e racconta qualcosa di quella stanza.",
+    story3: "Hotel Numbers nasce da lì: i numeri del maestro e l'hotel di famiglia, che nel gioco rimetti a nuovo stanza dopo stanza. A ogni stanza finita il nonno ti manda una cartolina con un suo ricordo di quella stanza.",
     storySign: "Leo, il nipote", storyCaption: "Nonno Lorenzo, come appare nel gioco",
     playEyebrow: "Come si gioca", playTitle: "Ogni ospite chiede un numero",
     p1t: "Somma le tessere", p1: "Unisci le tessere vicine per comporre il numero dell'ospite e servirlo, prima di finire le mosse.",
     p2t: "Pensa una mossa in più", p2: "Le regole sono semplici, ma la strada migliore non è mai quella ovvia. Un livello dura pochi minuti.",
-    p3t: "Restaura l'Hotel Faro", p3: "Con le monete che guadagni rimetti a nuovo reception, bar, camere e cucina, nell'ordine che scegli tu.",
-    roomsTitle: "Stanza dopo stanza", roomsSub: "Alcune stanze dell'Hotel Faro come diventano nel gioco.",
+    p3t: "Restaura l'Hotel Faro", p3: "Con le monete che guadagni rimetti a nuovo 20 stanze, dalla lobby al campo da tennis. Ogni restauro ne sblocca di nuovi.",
+    p4t: "Una sfida al giorno", p4: "Ogni settimana 7 sfide gratis, una al giorno, con un ospite speciale.",
+    roomsTitle: "Stanza dopo stanza", roomsSub: "Alcune delle 20 stanze dell'Hotel Faro, come diventano nel gioco.",
     formEyebrow: "Lista d'attesa", formTitle: "Vuoi sapere quando esce?",
     formSub: "Ti scrivo una sola volta al lancio. Se vuoi, puoi anche provarlo prima degli altri.",
     fName: "Nome", fEmail: "Email", fBeta: "Voglio provare il gioco in anteprima",
@@ -310,20 +316,21 @@ var T = {
   },
   en: {
     confTitle: "You're confirmed!", confText: "Thank you, you're on the list. I'll write as soon as the game is ready.",
-    r1: "The restaurant", r2: "A bedroom", r3: "The lounge", r4: "The bar",
+    r1: "Front desk", r2: "Dining room", r3: "Lounge", r4: "Deluxe room", r5: "Deluxe bathroom", r6: "Terrace with tables", r7: "Back garden", r8: "Tennis court",
     heroTitle: "A number puzzle to bring <em>my grandfather's hotel</em> back to life",
     heroLead: "Easy sums that still make you think, one level at a time. And with every level, the Hotel Faro gets a little more beautiful.",
     heroCta: "Tell me when it's out", heroSoon: "Coming to iPhone and Android · free",
     storyEyebrow: "A true story", storyTitle: "The Hotel Faro, one street from the sea",
     story1: "In 1971 my grandfather Lorenzo opened a small hotel in Portigliola, in Calabria, one street away from the Ionian Sea. He named it Faro, \"lighthouse\". It was all white at first, and there wasn't much else around.",
     story2: "Grandpa taught maths at a primary school. At the hotel he did everything, from electrician to plumber, and ran it together with Grandma Tita. Guests arrived as customers and left as friends.",
-    story3: "That's where Hotel Numbers comes from: the teacher's numbers and the family hotel, which you restore room by room in the game. Now and then Grandpa drops by and tells you something about that room.",
+    story3: "That's where Hotel Numbers comes from: the teacher's numbers and the family hotel, which you restore room by room in the game. Every time you finish a room, Grandpa sends you a postcard with one of his memories of it.",
     storySign: "Leo, his grandson", storyCaption: "Grandpa Lorenzo, as he appears in the game",
     playEyebrow: "How to play", playTitle: "Every guest asks for a number",
     p1t: "Add up the tiles", p1: "Join neighbouring tiles to make the guest's number and serve them before you run out of moves.",
     p2t: "Think one move ahead", p2: "The rules are simple, but the best path is never the obvious one. A level takes just a few minutes.",
-    p3t: "Restore the Hotel Faro", p3: "Spend the coins you earn to restore the reception, bar, bedrooms and kitchen, in whatever order you like.",
-    roomsTitle: "Room by room", roomsSub: "A few rooms of the Hotel Faro, as they turn out in the game.",
+    p3t: "Restore the Hotel Faro", p3: "Spend the coins you earn to restore 20 rooms, from the lobby to the tennis court. Each restoration unlocks new ones.",
+    p4t: "A new challenge every day", p4: "Every week there are 7 free challenges, one a day, with a special guest.",
+    roomsTitle: "Room by room", roomsSub: "A few of the Hotel Faro's 20 rooms, as they turn out in the game.",
     formEyebrow: "Waiting list", formTitle: "Want to know when it's out?",
     formSub: "I'll write to you just once, at launch. If you like, you can also try it before everyone else.",
     fName: "First name", fEmail: "Email", fBeta: "I'd like to try the game early",
@@ -341,20 +348,21 @@ var T = {
   },
   fr: {
     confTitle: "Inscription confirmée !", confText: "Merci, tu es sur la liste. Je t'écris dès que le jeu est prêt.",
-    r1: "Le restaurant", r2: "Une chambre", r3: "Le salon", r4: "Le bar",
+    r1: "Réception", r2: "Salle de restaurant", r3: "Salon", r4: "Chambre de luxe", r5: "Salle de bains de luxe", r6: "Balcon avec tables", r7: "Jardin de derrière", r8: "Court de tennis",
     heroTitle: "Un puzzle de chiffres pour redonner vie <em>à l'hôtel de mon grand-père</em>",
     heroLead: "Des additions simples qui font quand même réfléchir, un niveau à la fois. Et à chaque niveau, l'Hotel Faro retrouve un peu de son éclat.",
     heroCta: "Prévenez-moi à la sortie", heroSoon: "Bientôt sur iPhone et Android · gratuit",
     storyEyebrow: "Une histoire vraie", storyTitle: "L'Hotel Faro, à une rue de la mer",
     story1: "En 1971, mon grand-père Lorenzo a ouvert un petit hôtel à Portigliola, en Calabre, à une rue de la mer Ionienne. Il l'a appelé Faro, « phare ». Au début il était tout blanc, et autour il n'y avait presque rien.",
     story2: "Grand-père était instituteur et enseignait les maths à l'école primaire. À l'hôtel il faisait tout, de l'électricien au plombier, et le tenait avec grand-mère Tita. Les clients arrivaient en clients et repartaient en amis.",
-    story3: "Hotel Numbers est né de là : les chiffres de l'instituteur et l'hôtel de famille, que tu restaures pièce par pièce dans le jeu. De temps en temps, grand-père passe et te raconte un souvenir de cette pièce.",
+    story3: "Hotel Numbers est né de là : les chiffres de l'instituteur et l'hôtel de famille, que tu restaures pièce par pièce dans le jeu. Chaque fois que tu termines une pièce, grand-père t'envoie une carte postale avec un de ses souvenirs.",
     storySign: "Leo, son petit-fils", storyCaption: "Grand-père Lorenzo, tel qu'il apparaît dans le jeu",
     playEyebrow: "Comment jouer", playTitle: "Chaque client demande un nombre",
     p1t: "Additionne les tuiles", p1: "Assemble des tuiles voisines pour former le nombre du client et le servir avant d'épuiser tes coups.",
     p2t: "Pense un coup d'avance", p2: "Les règles sont simples, mais le meilleur chemin n'est jamais le plus évident. Un niveau dure quelques minutes.",
-    p3t: "Restaure l'Hotel Faro", p3: "Avec les pièces gagnées, tu remets à neuf la réception, le bar, les chambres et la cuisine, dans l'ordre que tu veux.",
-    roomsTitle: "Pièce après pièce", roomsSub: "Quelques pièces de l'Hotel Faro, telles qu'elles deviennent dans le jeu.",
+    p3t: "Restaure l'Hotel Faro", p3: "Avec les pièces d'or gagnées, tu remets à neuf 20 espaces de l'hôtel, du hall au court de tennis. Chaque rénovation en débloque d'autres.",
+    p4t: "Un défi chaque jour", p4: "Chaque semaine, 7 défis gratuits, un par jour, avec un client spécial.",
+    roomsTitle: "Pièce après pièce", roomsSub: "Quelques-uns des 20 espaces de l'Hotel Faro, tels qu'ils deviennent dans le jeu.",
     formEyebrow: "Liste d'attente", formTitle: "Envie de savoir quand il sort ?",
     formSub: "Je t'écris une seule fois, à la sortie. Si tu veux, tu peux aussi l'essayer avant tout le monde.",
     fName: "Prénom", fEmail: "E-mail", fBeta: "Je veux essayer le jeu en avant-première",
@@ -372,20 +380,21 @@ var T = {
   },
   es: {
     confTitle: "¡Suscripción confirmada!", confText: "Gracias, ya estás en la lista. Te escribo en cuanto el juego esté listo.",
-    r1: "El restaurante", r2: "Una habitación", r3: "El salón", r4: "El bar",
+    r1: "Recepción", r2: "Comedor", r3: "Zona de sofás", r4: "Habitación de lujo", r5: "Baño de lujo", r6: "Balcón con mesitas", r7: "Jardín trasero", r8: "Pista de tenis",
     heroTitle: "Un puzle de números para devolverle la vida <em>al hotel de mi abuelo</em>",
     heroLead: "Sumas fáciles que aun así te hacen pensar, nivel a nivel. Y con cada nivel, el Hotel Faro vuelve a estar un poco más bonito.",
     heroCta: "Avísame cuando salga", heroSoon: "Muy pronto en iPhone y Android · gratis",
     storyEyebrow: "Una historia real", storyTitle: "El Hotel Faro, a una calle del mar",
     story1: "En 1971 mi abuelo Lorenzo abrió un pequeño hotel en Portigliola, en Calabria, a una calle del mar Jónico. Lo llamó Faro. Al principio era todo blanco, y alrededor no había casi nada.",
     story2: "El abuelo era maestro de matemáticas en primaria. En el hotel lo hacía todo, de electricista a fontanero, y lo sacaba adelante con la abuela Tita. Los clientes llegaban como huéspedes y se iban como amigos.",
-    story3: "De ahí nace Hotel Numbers: los números del maestro y el hotel de la familia, que en el juego reformas habitación por habitación. De vez en cuando aparece el abuelo y te cuenta algo de esa habitación.",
+    story3: "De ahí nace Hotel Numbers: los números del maestro y el hotel de la familia, que en el juego reformas habitación por habitación. Cada vez que terminas una, el abuelo te manda una postal con un recuerdo suyo de ese lugar.",
     storySign: "Leo, su nieto", storyCaption: "El abuelo Lorenzo, tal como aparece en el juego",
     playEyebrow: "Cómo se juega", playTitle: "Cada huésped pide un número",
     p1t: "Suma las fichas", p1: "Une fichas vecinas para formar el número del huésped y atenderlo antes de quedarte sin movimientos.",
     p2t: "Piensa un movimiento más", p2: "Las reglas son sencillas, pero el mejor camino nunca es el más obvio. Un nivel dura pocos minutos.",
-    p3t: "Restaura el Hotel Faro", p3: "Con las monedas que ganas renuevas la recepción, el bar, las habitaciones y la cocina, en el orden que quieras.",
-    roomsTitle: "Habitación a habitación", roomsSub: "Algunas estancias del Hotel Faro, tal como quedan en el juego.",
+    p3t: "Restaura el Hotel Faro", p3: "Con las monedas que ganas renuevas 20 estancias, del vestíbulo a la pista de tenis. Cada reforma desbloquea otras nuevas.",
+    p4t: "Un reto cada día", p4: "Cada semana hay 7 retos gratis, uno al día, con un huésped especial.",
+    roomsTitle: "Habitación a habitación", roomsSub: "Algunas de las 20 estancias del Hotel Faro, tal como quedan en el juego.",
     formEyebrow: "Lista de espera", formTitle: "¿Quieres saber cuándo sale?",
     formSub: "Te escribo una sola vez, el día del lanzamiento. Si quieres, también puedes probarlo antes que nadie.",
     fName: "Nombre", fEmail: "Correo electrónico", fBeta: "Quiero probar el juego antes del lanzamiento",
@@ -403,20 +412,21 @@ var T = {
   },
   de: {
     confTitle: "Anmeldung bestätigt!", confText: "Danke, du stehst auf der Liste. Ich schreibe dir, sobald das Spiel fertig ist.",
-    r1: "Das Restaurant", r2: "Ein Zimmer", r3: "Die Lounge", r4: "Die Bar",
+    r1: "Rezeption", r2: "Speisesaal", r3: "Sofaecke", r4: "Deluxe-Zimmer", r5: "Deluxe-Bad", r6: "Balkon mit Tischen", r7: "Garten hinterm Haus", r8: "Tennisplatz",
     heroTitle: "Ein Zahlenrätsel, das <em>dem Hotel meines Großvaters</em> neues Leben schenkt",
     heroLead: "Einfache Summen, die trotzdem zum Nachdenken bringen, Level für Level. Und mit jedem Level wird das Hotel Faro wieder ein Stück schöner.",
     heroCta: "Sag mir Bescheid, wenn es da ist", heroSoon: "Bald für iPhone und Android · kostenlos",
     storyEyebrow: "Eine wahre Geschichte", storyTitle: "Das Hotel Faro, eine Straße vom Meer entfernt",
     story1: "Im Jahr 1971 eröffnete mein Großvater Lorenzo ein kleines Hotel in Portigliola in Kalabrien, nur eine Straße vom Ionischen Meer entfernt. Er nannte es Faro, „Leuchtturm“. Anfangs war es ganz weiß, und ringsum gab es kaum etwas.",
     story2: "Opa war Mathelehrer an der Grundschule. Im Hotel machte er alles, vom Elektriker bis zum Klempner, und führte es zusammen mit Oma Tita. Die Gäste kamen als Kunden und gingen als Freunde.",
-    story3: "Daraus ist Hotel Numbers entstanden: die Zahlen des Lehrers und das Hotel der Familie, das du im Spiel Raum für Raum renovierst. Ab und zu schaut Opa vorbei und erzählt dir etwas über diesen Raum.",
+    story3: "Daraus ist Hotel Numbers entstanden: die Zahlen des Lehrers und das Hotel der Familie, das du im Spiel Raum für Raum renovierst. Jedes Mal, wenn ein Raum fertig ist, schickt dir Opa eine Postkarte mit einer Erinnerung an diesen Raum.",
     storySign: "Leo, sein Enkel", storyCaption: "Opa Lorenzo, so wie er im Spiel erscheint",
     playEyebrow: "So wird gespielt", playTitle: "Jeder Gast wünscht sich eine Zahl",
     p1t: "Addiere die Steine", p1: "Verbinde benachbarte Steine zur Zahl des Gastes und bediene ihn, bevor dir die Züge ausgehen.",
     p2t: "Denk einen Zug weiter", p2: "Die Regeln sind einfach, aber der beste Weg ist nie der offensichtliche. Ein Level dauert nur ein paar Minuten.",
-    p3t: "Renoviere das Hotel Faro", p3: "Mit den verdienten Münzen renovierst du Rezeption, Bar, Zimmer und Küche, in der Reihenfolge, die du willst.",
-    roomsTitle: "Raum für Raum", roomsSub: "Einige Räume des Hotel Faro, wie sie im Spiel werden.",
+    p3t: "Renoviere das Hotel Faro", p3: "Mit den verdienten Münzen renovierst du 20 Räume, von der Lobby bis zum Tennisplatz. Jede Renovierung schaltet neue frei.",
+    p4t: "Jeden Tag eine Challenge", p4: "Jede Woche gibt es 7 Gratis-Challenges, eine pro Tag, mit einem besonderen Gast.",
+    roomsTitle: "Raum für Raum", roomsSub: "Einige der 20 Räume des Hotel Faro, wie sie im Spiel werden.",
     formEyebrow: "Warteliste", formTitle: "Willst du wissen, wann es erscheint?",
     formSub: "Ich schreibe dir nur einmal, zum Start. Wenn du magst, kannst du es auch vor allen anderen ausprobieren.",
     fName: "Vorname", fEmail: "E-Mail", fBeta: "Ich möchte das Spiel vorab testen",
@@ -434,20 +444,21 @@ var T = {
   },
   pt: {
     confTitle: "Inscrição confirmada!", confText: "Obrigado, você está na lista. Escrevo assim que o jogo estiver pronto.",
-    r1: "O restaurante", r2: "Um quarto", r3: "A sala de estar", r4: "O bar",
+    r1: "Recepção", r2: "Salão do restaurante", r3: "Sala de estar", r4: "Quarto de luxo", r5: "Banheiro de luxo", r6: "Varanda com mesinhas", r7: "Jardim dos fundos", r8: "Quadra de tênis",
     heroTitle: "Um quebra-cabeça de números para dar vida nova <em>ao hotel do meu avô</em>",
     heroLead: "Somas fáceis que mesmo assim fazem pensar, um nível de cada vez. E a cada nível, o Hotel Faro fica um pouco mais bonito.",
     heroCta: "Avise-me quando sair", heroSoon: "Em breve no iPhone e no Android · grátis",
     storyEyebrow: "Uma história real", storyTitle: "O Hotel Faro, a uma rua do mar",
     story1: "Em 1971, meu avô Lorenzo abriu um pequeno hotel em Portigliola, na Calábria, a uma rua do mar Jônico. Deu a ele o nome de Faro, \"farol\". No começo era todo branco, e em volta quase não havia nada.",
     story2: "O avô era professor de matemática no ensino fundamental. No hotel fazia de tudo, de eletricista a encanador, e tocava o negócio com a avó Tita. Os clientes chegavam como hóspedes e iam embora como amigos.",
-    story3: "Foi daí que nasceu Hotel Numbers: os números do professor e o hotel da família, que no jogo você reforma cômodo por cômodo. De vez em quando o avô aparece e conta alguma coisa sobre aquele cômodo.",
+    story3: "Foi daí que nasceu Hotel Numbers: os números do professor e o hotel da família, que no jogo você reforma cômodo por cômodo. Cada vez que você termina um, o avô te manda um cartão-postal com uma lembrança daquele lugar.",
     storySign: "Leo, o neto", storyCaption: "Vovô Lorenzo, como aparece no jogo",
     playEyebrow: "Como se joga", playTitle: "Cada hóspede pede um número",
     p1t: "Some as peças", p1: "Junte peças vizinhas para formar o número do hóspede e atendê-lo antes de acabarem os movimentos.",
     p2t: "Pense um lance à frente", p2: "As regras são simples, mas o melhor caminho nunca é o óbvio. Um nível dura poucos minutos.",
-    p3t: "Restaure o Hotel Faro", p3: "Com as moedas que ganha, você reforma a recepção, o bar, os quartos e a cozinha, na ordem que quiser.",
-    roomsTitle: "Cômodo por cômodo", roomsSub: "Alguns ambientes do Hotel Faro, como ficam no jogo.",
+    p3t: "Restaure o Hotel Faro", p3: "Com as moedas que ganha, você reforma 20 ambientes, do saguão à quadra de tênis. Cada reforma libera novos.",
+    p4t: "Um desafio por dia", p4: "Toda semana há 7 desafios grátis, um por dia, com um hóspede especial.",
+    roomsTitle: "Cômodo por cômodo", roomsSub: "Alguns dos 20 ambientes do Hotel Faro, como ficam no jogo.",
     formEyebrow: "Lista de espera", formTitle: "Quer saber quando sai?",
     formSub: "Escrevo só uma vez, no lançamento. Se quiser, também pode experimentar antes de todo mundo.",
     fName: "Nome", fEmail: "E-mail", fBeta: "Quero testar o jogo antes do lançamento",
@@ -478,6 +489,7 @@ function setLang(l) {
   });
   document.querySelector('meta[name="description"]').setAttribute("content", t.metaDesc);
   document.getElementById("privacyLink").href = t.privacy + "#lista";
+  document.getElementById("boardShot").src = "img/plancia_" + l + ".webp";
   document.getElementById("lang").value = l;
   document.getElementById("msg").className = "msg";
   try { localStorage.setItem("hn_lang", l); } catch (e) {}
