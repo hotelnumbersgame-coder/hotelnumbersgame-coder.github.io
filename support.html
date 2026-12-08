@@ -45,11 +45,9 @@ function show(l) {
   document.getElementById("content").innerHTML = B[l];
   document.documentElement.lang = l; document.title = TT[l];
   document.querySelectorAll("nav.langs a").forEach(function (a) { a.className = a.getAttribute("data-l") === l ? "on" : ""; });
-  try { localStorage.setItem("hn_lang", l); } catch (e) {}
 }
 (function () {
   var l = new URLSearchParams(location.search).get("lang");
-  if (!l || !B[l]) { try { l = localStorage.getItem("hn_lang"); } catch (e) {} }
   show(l || "en");
   document.querySelectorAll("nav.langs a").forEach(function (a) {
     a.addEventListener("click", function (e) { e.preventDefault(); var l = a.getAttribute("data-l"); show(l); history.replaceState(null, "", "?lang=" + l); });
