@@ -525,11 +525,13 @@ if (confirmed) { document.getElementById("lang").addEventListener("change", show
     if (!BREVO_FORM_URL) return err("eSoon");
 
     var data = new FormData();
+    // Field names and values as in Leo's Brevo form (8 December): language
+    // and device are multiple-choice boxes, the tester box sends 1.
     data.append("NOME", name);
     data.append("EMAIL", email);
-    data.append("ANTEPRIMA", document.getElementById("beta").checked ? "SI" : "NO");
-    data.append("TELEFONO", dev.value);
-    data.append("LINGUA", current);
+    if (document.getElementById("beta").checked) data.append("ANTEPRIMA", "1");
+    data.append("TELEFONO[]", dev.value === "iPhone" ? "Apple" : "Android");
+    data.append("LINGUA[]", current.toUpperCase());
     data.append("email_address_check", "");
     data.append("locale", current);
 
