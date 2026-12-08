@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hotel Numbers · Hotel Faro</title>
-<meta name="description" content="Hotel Numbers: un puzzle di numeri per rimettere a nuovo l'Hotel Faro, l'hotel di mio nonno in Calabria. Iscriviti per sapere quando esce.">
+<meta name="description" content="Hotel Numbers: a number puzzle to restore the Hotel Faro, my grandfather's hotel in Calabria. Sign up to hear when it's out.">
 <meta property="og:title" content="Hotel Numbers">
-<meta property="og:description" content="Un puzzle di numeri per rimettere a nuovo l'Hotel Faro, una stanza alla volta.">
+<meta property="og:description" content="A number puzzle to restore the Hotel Faro, one room at a time.">
 <meta property="og:image" content="https://hotelnumbersgame-coder.github.io/img/stanza_ristorante.webp">
 <meta name="theme-color" content="#173f4c">
 <link rel="icon" href="img/favicon.png">
@@ -147,8 +147,8 @@
     <a class="brand" href="#"><img src="img/faro.webp" alt="" width="40" height="40"> HOTEL FARO</a>
     <div class="langs">
       <select id="lang" aria-label="Lingua / Language">
-        <option value="it">Italiano</option>
         <option value="en">English</option>
+        <option value="it">Italiano</option>
         <option value="fr">Français</option>
         <option value="es">Español</option>
         <option value="de">Deutsch</option>
@@ -161,41 +161,41 @@
 <div class="hero">
   <div class="wrap">
     <img class="plate" src="img/titolo.webp" alt="Hotel Numbers" width="640" height="198">
-    <h1 data-t="heroTitle" data-html>Un puzzle di numeri per rimettere a nuovo <em>l'hotel di mio nonno</em></h1>
-    <p class="lead" data-t="heroLead">Somme facili che però fanno pensare, un livello alla volta. E a ogni livello l'Hotel Faro torna un po' più bello.</p>
-    <a class="btn" href="#iscriviti" data-t="heroCta">Avvisami quando esce</a>
-    <p class="soon" data-t="heroSoon">In arrivo su iPhone e Android · gratis</p>
+    <h1 data-t="heroTitle" data-html>A number puzzle to bring <em>my grandfather's hotel</em> back to life</h1>
+    <p class="lead" data-t="heroLead">Easy sums that still make you think, one level at a time. And with every level, the Hotel Faro gets a little more beautiful.</p>
+    <a class="btn" href="#iscriviti" data-t="heroCta">Tell me when it's out</a>
+    <p class="soon" data-t="heroSoon">Coming to iPhone and Android · free</p>
   </div>
 </div>
 
 <section class="story">
   <div class="wrap two">
     <div class="page">
-      <p class="eyebrow" data-t="storyEyebrow">Una storia vera</p>
-      <h2 data-t="storyTitle">L'Hotel Faro, a una strada dal mare</h2>
-      <p data-t="story1">Nel 1971 mio nonno Lorenzo aprì un piccolo hotel a Portigliola, in Calabria, a una strada dal mar Ionio. Lo chiamò Faro. All'inizio era tutto bianco, e intorno c'era poco altro.</p>
-      <p data-t="story2">Il nonno era maestro di matematica alle elementari. In hotel faceva di tutto, dall'elettricista all'idraulico, e con la nonna Tita lo mandava avanti. I clienti arrivavano come ospiti e ripartivano amici.</p>
-      <p data-t="story3">Hotel Numbers nasce da lì: i numeri del maestro e l'hotel di famiglia, che nel gioco rimetti a nuovo stanza dopo stanza. A ogni stanza finita il nonno ti manda una cartolina con un suo ricordo di quella stanza.</p>
-      <div class="sign"><img src="img/leo.webp" alt="" width="54" height="54"><span data-t="storySign">Leo, il nipote</span></div>
+      <p class="eyebrow" data-t="storyEyebrow">A true story</p>
+      <h2 data-t="storyTitle">The Hotel Faro, one street from the sea</h2>
+      <p data-t="story1">In 1971 my grandfather Lorenzo opened a small hotel in Portigliola, in Calabria, one street away from the Ionian Sea. He named it Faro, "lighthouse". It was all white at first, and there wasn't much else around.</p>
+      <p data-t="story2">Grandpa taught maths at a primary school. At the hotel he did everything, from electrician to plumber, and ran it together with Grandma Tita. Guests arrived as customers and left as friends.</p>
+      <p data-t="story3">That's where Hotel Numbers comes from: the teacher's numbers and the family hotel, which you restore room by room in the game. Every time you finish a room, Grandpa sends you a postcard with one of his memories of it.</p>
+      <div class="sign"><img src="img/leo.webp" alt="" width="54" height="54"><span data-t="storySign">Leo, his grandson</span></div>
     </div>
     <figure>
       <img src="img/nonno.webp" alt="" width="420" height="444" loading="lazy">
-      <figcaption data-t="storyCaption">Nonno Lorenzo, come appare nel gioco</figcaption>
+      <figcaption data-t="storyCaption">Grandpa Lorenzo, as he appears in the game</figcaption>
     </figure>
   </div>
 </section>
 
 <section class="play">
   <div class="wrap two">
-    <div class="shot"><img id="boardShot" src="img/plancia_it.webp" alt="" width="720" height="1571" loading="lazy"></div>
+    <div class="shot"><img id="boardShot" src="img/plancia_en.webp" alt="" width="720" height="1571" loading="lazy"></div>
     <div>
-      <p class="eyebrow" data-t="playEyebrow">Come si gioca</p>
-      <h2 data-t="playTitle">Ogni ospite chiede un numero</h2>
+      <p class="eyebrow" data-t="playEyebrow">How to play</p>
+      <h2 data-t="playTitle">Every guest asks for a number</h2>
       <ul class="points">
-        <li><div class="n">1</div><div><strong data-t="p1t">Somma le tessere</strong><span data-t="p1">Unisci le tessere vicine per comporre il numero dell'ospite e servirlo, prima di finire le mosse.</span></div></li>
-        <li><div class="n">2</div><div><strong data-t="p2t">Pensa una mossa in più</strong><span data-t="p2">Le regole sono semplici, ma la strada migliore non è mai quella ovvia. Un livello dura pochi minuti.</span></div></li>
-        <li><div class="n">3</div><div><strong data-t="p3t">Restaura l'Hotel Faro</strong><span data-t="p3">Con le monete che guadagni rimetti a nuovo 20 stanze, dalla lobby al campo da tennis. Ogni restauro ne sblocca di nuovi.</span></div></li>
-        <li><div class="n">4</div><div><strong data-t="p4t">Una sfida al giorno</strong><span data-t="p4">Ogni settimana 7 sfide gratis, una al giorno, con un ospite speciale.</span></div></li>
+        <li><div class="n">1</div><div><strong data-t="p1t">Add up the tiles</strong><span data-t="p1">Join neighbouring tiles to make the guest's number and serve them before you run out of moves.</span></div></li>
+        <li><div class="n">2</div><div><strong data-t="p2t">Think one move ahead</strong><span data-t="p2">The rules are simple, but the best path is never the obvious one. A level takes just a few minutes.</span></div></li>
+        <li><div class="n">3</div><div><strong data-t="p3t">Restore the Hotel Faro</strong><span data-t="p3">Spend the coins you earn to restore 20 rooms, from the lobby to the tennis court. Each restoration unlocks new ones.</span></div></li>
+        <li><div class="n">4</div><div><strong data-t="p4t">A new challenge every day</strong><span data-t="p4">Every week there are 7 free challenges, one a day, with a special guest.</span></div></li>
       </ul>
     </div>
   </div>
@@ -203,17 +203,17 @@
 
 <section class="rooms">
   <div class="wrap">
-    <h2 data-t="roomsTitle">Stanza dopo stanza</h2>
-    <p class="sub" data-t="roomsSub">Alcune delle 20 stanze dell'Hotel Faro, come diventano nel gioco.</p>
+    <h2 data-t="roomsTitle">Room by room</h2>
+    <p class="sub" data-t="roomsSub">A few of the Hotel Faro's 20 rooms, as they turn out in the game.</p>
     <div class="gallery">
-      <figure><img src="img/stanza_reception.webp" alt="" width="560" height="840" loading="lazy"><figcaption data-t="r1">Reception</figcaption></figure>
-      <figure><img src="img/stanza_ristorante.webp" alt="" width="560" height="840" loading="lazy"><figcaption data-t="r2">Sala ristorante</figcaption></figure>
-      <figure><img src="img/stanza_divani.webp" alt="" width="560" height="840" loading="lazy"><figcaption data-t="r3">Area divani</figcaption></figure>
-      <figure><img src="img/stanza_camera_lusso.webp" alt="" width="560" height="840" loading="lazy"><figcaption data-t="r4">Camera lusso</figcaption></figure>
-      <figure><img src="img/stanza_bagno_lusso.webp" alt="" width="560" height="840" loading="lazy"><figcaption data-t="r5">Bagno lusso</figcaption></figure>
-      <figure><img src="img/stanza_balcone.webp" alt="" width="560" height="840" loading="lazy"><figcaption data-t="r6">Balcone con tavolini</figcaption></figure>
-      <figure><img src="img/stanza_giardino.webp" alt="" width="560" height="840" loading="lazy"><figcaption data-t="r7">Giardino sul retro</figcaption></figure>
-      <figure><img src="img/stanza_tennis.webp" alt="" width="560" height="840" loading="lazy"><figcaption data-t="r8">Campo da tennis</figcaption></figure>
+      <figure><img src="img/stanza_reception.webp" alt="" width="560" height="840" loading="lazy"><figcaption data-t="r1">Front desk</figcaption></figure>
+      <figure><img src="img/stanza_ristorante.webp" alt="" width="560" height="840" loading="lazy"><figcaption data-t="r2">Dining room</figcaption></figure>
+      <figure><img src="img/stanza_divani.webp" alt="" width="560" height="840" loading="lazy"><figcaption data-t="r3">Lounge</figcaption></figure>
+      <figure><img src="img/stanza_camera_lusso.webp" alt="" width="560" height="840" loading="lazy"><figcaption data-t="r4">Deluxe room</figcaption></figure>
+      <figure><img src="img/stanza_bagno_lusso.webp" alt="" width="560" height="840" loading="lazy"><figcaption data-t="r5">Deluxe bathroom</figcaption></figure>
+      <figure><img src="img/stanza_balcone.webp" alt="" width="560" height="840" loading="lazy"><figcaption data-t="r6">Terrace with tables</figcaption></figure>
+      <figure><img src="img/stanza_giardino.webp" alt="" width="560" height="840" loading="lazy"><figcaption data-t="r7">Back garden</figcaption></figure>
+      <figure><img src="img/stanza_tennis.webp" alt="" width="560" height="840" loading="lazy"><figcaption data-t="r8">Tennis court</figcaption></figure>
     </div>
   </div>
 </section>
@@ -222,13 +222,13 @@
   <div class="wrap">
     <div class="card" id="card">
       <div class="intro">
-        <p class="eyebrow" style="text-align:center" data-t="formEyebrow">Lista d'attesa</p>
-        <h2 data-t="formTitle">Vuoi sapere quando esce?</h2>
-        <p class="sub" data-t="formSub">Ti scrivo una sola volta al lancio. Se vuoi, puoi anche provarlo prima degli altri.</p>
+        <p class="eyebrow" style="text-align:center" data-t="formEyebrow">Waiting list</p>
+        <h2 data-t="formTitle">Want to know when it's out?</h2>
+        <p class="sub" data-t="formSub">I'll write to you just once, at launch. If you like, you can also try it before everyone else.</p>
       </div>
       <form id="form" novalidate>
         <div class="field">
-          <label class="f" for="name" data-t="fName">Nome</label>
+          <label class="f" for="name" data-t="fName">First name</label>
           <input type="text" id="name" autocomplete="given-name" maxlength="60" required>
         </div>
         <div class="field">
@@ -237,24 +237,24 @@
         </div>
         <label class="check">
           <input type="checkbox" id="beta">
-          <span><span data-t="fBeta">Voglio provare il gioco in anteprima</span>
-          <small data-t="fBetaHint">Ti mando l'invito per la versione di prova, prima dell'uscita.</small></span>
+          <span><span data-t="fBeta">I'd like to try the game early</span>
+          <small data-t="fBetaHint">I'll send you an invite to the test version before release.</small></span>
         </label>
         <fieldset class="devices">
-          <legend data-t="fDevice">Che telefono usi?</legend>
+          <legend data-t="fDevice">Which phone do you use?</legend>
           <label><input type="radio" name="device" value="iPhone"> iPhone</label>
           <label><input type="radio" name="device" value="Android"> Android</label>
         </fieldset>
         <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn" type="submit" id="send" data-t="fSend">Iscrivimi</button>
+        <button class="btn" type="submit" id="send" data-t="fSend">Sign me up</button>
         <div class="msg" id="msg" role="alert"></div>
-        <p class="legal"><span data-t="fLegal">Ti mandiamo un'email per confermare l'iscrizione. Puoi cancellarti quando vuoi con un clic. Niente spam e nessuna cessione a terzi.</span>
-          <a id="privacyLink" href="privacy.html#lista" data-t="fPrivacy">Privacy</a></p>
+        <p class="legal"><span data-t="fLegal">We'll send you an email to confirm your sign-up. You can unsubscribe at any time with one click. No spam, and we never pass your details on.</span>
+          <a id="privacyLink" href="privacy-en.html#lista" data-t="fPrivacy">Privacy</a></p>
       </form>
       <div class="done" aria-live="polite">
         <img src="img/faro.webp" alt="" width="120" height="120">
-        <h2 data-t="doneTitle">Quasi fatto!</h2>
-        <p data-t="doneText">Ti ho mandato un'email: apri il link che c'è dentro per confermare. Se non la trovi, guarda nella cartella spam o promozioni.</p>
+        <h2 data-t="doneTitle">Almost done!</h2>
+        <p data-t="doneText">I've sent you an email: open the link inside to confirm. If you can't find it, check your spam or promotions folder.</p>
       </div>
     </div>
   </div>
@@ -262,7 +262,7 @@
 
 <footer>
   <div class="wrap">
-    <div><strong style="color:#fff">Hotel Numbers</strong> · <span data-t="footSupport">Assistenza e domande:</span> <a href="mailto:hotelnumbersgame@gmail.com">hotelnumbersgame@gmail.com</a></div>
+    <div><strong style="color:#fff">Hotel Numbers</strong> · <span data-t="footSupport">Support and questions:</span> <a href="mailto:hotelnumbersgame@gmail.com">hotelnumbersgame@gmail.com</a></div>
     <nav>
       <a href="privacy.html" lang="it">Privacy · Italiano</a>
       <a href="privacy-en.html" lang="en">Privacy · English</a>
@@ -476,9 +476,9 @@ var T = {
   }
 };
 
-var current = "it";
+var current = "en";
 function setLang(l) {
-  if (!T[l]) l = "it";
+  if (!T[l]) l = "en";
   current = l;
   var t = T[l];
   document.documentElement.lang = l;
@@ -500,13 +500,6 @@ function setLang(l) {
   var q = new URLSearchParams(location.search).get("lang");
   if (q && T[q]) l = q;
   if (!l) { try { l = localStorage.getItem("hn_lang"); } catch (e) {} }
-  if (!l || !T[l]) {
-    var langs = navigator.languages || [navigator.language || "it"];
-    for (var i = 0; i < langs.length; i++) {
-      var c = (langs[i] || "").slice(0, 2).toLowerCase();
-      if (T[c]) { l = c; break; }
-    }
-  }
   setLang(l || "en");
   document.getElementById("lang").addEventListener("change", function (e) { setLang(e.target.value); });
 })();
