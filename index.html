@@ -109,9 +109,10 @@
   .req::after { content: " *"; color: #b5523b; }
   label.f { display: block; font-size: 14px; color: var(--teal); margin: 0 0 6px; letter-spacing: .02em; }
   .field { margin-bottom: 16px; }
-  input[type=text], input[type=email] { width: 100%; font: 700 17px "Nunito", sans-serif; color: var(--ink);
+  input[type=text], input[type=email], select.in { width: 100%; font: 700 17px "Nunito", sans-serif; color: var(--ink);
          padding: 14px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; }
-  input[type=text]:focus, input[type=email]:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,149,61,.2); }
+  input[type=text]:focus, input[type=email]:focus, select.in:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,149,61,.2); }
+  select.in { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23173f4c' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 16px center; padding-right: 40px; }
   .check { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border: 1.5px solid var(--line); border-radius: 12px;
            background: #fff; cursor: pointer; margin-bottom: 16px; }
   .check input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--teal); flex: none; }
@@ -236,6 +237,17 @@
           <label class="f req" for="email" data-t="fEmail">Email</label>
           <input type="email" id="email" autocomplete="email" inputmode="email" maxlength="120" required>
         </div>
+        <div class="field">
+          <label class="f req" for="mailLang" data-t="fLang">Which language should I write to you in?</label>
+          <select class="in" id="mailLang">
+            <option value="en">English</option>
+            <option value="it">Italiano</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="de">Deutsch</option>
+            <option value="pt">Português</option>
+          </select>
+        </div>
         <label class="check">
           <input type="checkbox" id="beta">
           <span><span data-t="fBeta">I'd like to try the game early</span>
@@ -304,7 +316,7 @@ var T = {
     formSub: "Ti scrivo una sola volta al lancio. Se vuoi, puoi anche provarlo prima degli altri.",
     fName: "Nome", fEmail: "Email", fBeta: "Voglio provare il gioco in anteprima",
     fBetaHint: "Ti mando l'invito per la versione di prova, prima dell'uscita.",
-    fDevice: "Che telefono usi?", fSend: "Iscrivimi",
+    fLang: "In che lingua vuoi le email?", fDevice: "Che telefono usi?", fSend: "Iscrivimi",
     fLegal: "Ti mandiamo un'email per confermare l'iscrizione. Puoi cancellarti quando vuoi con un clic. Niente spam e nessuna cessione a terzi.",
     fPrivacy: "Privacy",
     doneTitle: "Quasi fatto!",
@@ -336,7 +348,7 @@ var T = {
     formSub: "I'll write to you just once, at launch. If you like, you can also try it before everyone else.",
     fName: "First name", fEmail: "Email", fBeta: "I'd like to try the game early",
     fBetaHint: "I'll send you an invite to the test version before release.",
-    fDevice: "Which phone do you use?", fSend: "Sign me up",
+    fLang: "Which language should I write to you in?", fDevice: "Which phone do you use?", fSend: "Sign me up",
     fLegal: "We'll send you an email to confirm your sign-up. You can unsubscribe at any time with one click. No spam, and we never pass your details on.",
     fPrivacy: "Privacy",
     doneTitle: "Almost done!",
@@ -368,7 +380,7 @@ var T = {
     formSub: "Je t'écris une seule fois, à la sortie. Si tu veux, tu peux aussi l'essayer avant tout le monde.",
     fName: "Prénom", fEmail: "E-mail", fBeta: "Je veux essayer le jeu en avant-première",
     fBetaHint: "Je t'enverrai une invitation à la version de test avant la sortie.",
-    fDevice: "Quel téléphone utilises-tu ?", fSend: "Je m'inscris",
+    fLang: "Dans quelle langue veux-tu recevoir les e-mails ?", fDevice: "Quel téléphone utilises-tu ?", fSend: "Je m'inscris",
     fLegal: "Nous t'envoyons un e-mail pour confirmer ton inscription. Tu peux te désinscrire à tout moment en un clic. Pas de spam, et tes données ne sont jamais cédées.",
     fPrivacy: "Confidentialité",
     doneTitle: "Presque fini !",
@@ -400,7 +412,7 @@ var T = {
     formSub: "Te escribo una sola vez, el día del lanzamiento. Si quieres, también puedes probarlo antes que nadie.",
     fName: "Nombre", fEmail: "Correo electrónico", fBeta: "Quiero probar el juego antes del lanzamiento",
     fBetaHint: "Te enviaré la invitación a la versión de prueba antes de que salga.",
-    fDevice: "¿Qué teléfono usas?", fSend: "Apúntame",
+    fLang: "¿En qué idioma quieres los correos?", fDevice: "¿Qué teléfono usas?", fSend: "Apúntame",
     fLegal: "Te enviamos un correo para confirmar la suscripción. Puedes darte de baja cuando quieras con un clic. Nada de spam y nunca cedemos tus datos.",
     fPrivacy: "Privacidad",
     doneTitle: "¡Casi listo!",
@@ -432,7 +444,7 @@ var T = {
     formSub: "Ich schreibe dir nur einmal, zum Start. Wenn du magst, kannst du es auch vor allen anderen ausprobieren.",
     fName: "Vorname", fEmail: "E-Mail", fBeta: "Ich möchte das Spiel vorab testen",
     fBetaHint: "Ich schicke dir vor dem Start eine Einladung zur Testversion.",
-    fDevice: "Welches Handy nutzt du?", fSend: "Eintragen",
+    fLang: "In welcher Sprache möchtest du die E-Mails?", fDevice: "Welches Handy nutzt du?", fSend: "Eintragen",
     fLegal: "Wir schicken dir eine E-Mail, um die Anmeldung zu bestätigen. Du kannst dich jederzeit mit einem Klick abmelden. Kein Spam, keine Weitergabe an Dritte.",
     fPrivacy: "Datenschutz",
     doneTitle: "Fast geschafft!",
@@ -464,7 +476,7 @@ var T = {
     formSub: "Escrevo só uma vez, no lançamento. Se quiser, também pode experimentar antes de todo mundo.",
     fName: "Nome", fEmail: "E-mail", fBeta: "Quero testar o jogo antes do lançamento",
     fBetaHint: "Envio o convite para a versão de teste antes do lançamento.",
-    fDevice: "Qual celular você usa?", fSend: "Quero me inscrever",
+    fLang: "Em que idioma você quer receber os e-mails?", fDevice: "Qual celular você usa?", fSend: "Quero me inscrever",
     fLegal: "Enviamos um e-mail para confirmar a inscrição. Você pode cancelar quando quiser com um clique. Sem spam e sem repassar seus dados a ninguém.",
     fPrivacy: "Privacidade",
     doneTitle: "Quase lá!",
@@ -492,6 +504,8 @@ function setLang(l) {
   document.getElementById("privacyLink").href = t.privacy + "#lista";
   document.getElementById("boardShot").src = "img/plancia_" + l + ".webp";
   document.getElementById("lang").value = l;
+  var ml = document.getElementById("mailLang");
+  if (ml && !ml.dataset.picked) ml.value = l;
   document.getElementById("msg").className = "msg";
   try { localStorage.setItem("hn_lang", l); } catch (e) {}
 }
@@ -502,6 +516,7 @@ function setLang(l) {
   if (q && T[q]) l = q;
   if (!l) { try { l = localStorage.getItem("hn_lang"); } catch (e) {} }
   setLang(l || "en");
+  document.getElementById("mailLang").addEventListener("change", function (e) { e.target.dataset.picked = "1"; });
   document.getElementById("lang").addEventListener("change", function (e) { setLang(e.target.value); });
 })();
 
@@ -537,9 +552,9 @@ if (confirmed) { document.getElementById("lang").addEventListener("change", show
     data.append("EMAIL", email);
     if (document.getElementById("beta").checked) data.append("ANTEPRIMA", "1");
     data.append("TELEFONO[]", dev.value === "iPhone" ? "Apple" : "Android");
-    data.append("LINGUA[]", current.toUpperCase());
+    data.append("LINGUA[]", document.getElementById("mailLang").value.toUpperCase());
     data.append("email_address_check", "");
-    data.append("locale", current);
+    data.append("locale", document.getElementById("mailLang").value);
 
     btn.disabled = true;
     fetch(BREVO_FORM_URL, { method: "POST", body: data, mode: "no-cors" })
