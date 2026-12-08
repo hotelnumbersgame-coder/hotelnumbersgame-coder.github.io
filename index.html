@@ -525,7 +525,7 @@ if (confirmed) { document.getElementById("lang").addEventListener("change", show
     if (!BREVO_FORM_URL) return err("eSoon");
 
     var data = new FormData();
-    data.append("FIRSTNAME", name);
+    data.append("NOME", name);
     data.append("EMAIL", email);
     data.append("ANTEPRIMA", document.getElementById("beta").checked ? "SI" : "NO");
     data.append("TELEFONO", dev.value);
