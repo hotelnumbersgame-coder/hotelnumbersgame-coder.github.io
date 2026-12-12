@@ -263,7 +263,7 @@
 
 <footer>
   <div class="wrap">
-    <div><strong style="color:#fff">Hotel Numbers</strong> · <a href="support.html" data-t="footHelp">Help</a> · <a href="mailto:hotelnumbersgame@gmail.com">hotelnumbersgame@gmail.com</a></div>
+    <div><strong style="color:#fff">Hotel Numbers</strong> · <a href="support.html" data-t="footHelp">Help</a> · <a id="termsLink" href="terms-en.html" data-t="footTerms">Terms of use</a> · <a href="mailto:hotelnumbersgame@gmail.com">hotelnumbersgame@gmail.com</a></div>
     <nav>
       <a href="privacy.html" lang="it">Privacy · Italiano</a>
       <a href="privacy-en.html" lang="en">Privacy · English</a>
@@ -313,7 +313,7 @@ var T = {
     eName: "Scrivi il tuo nome.", eEmail: "Controlla l'indirizzo email.", eDevice: "Scegli iPhone o Android.",
     eSoon: "Le iscrizioni aprono tra pochissimo: riprova tra qualche giorno.", eNet: "Qualcosa non ha funzionato. Riprova tra un attimo.",
     metaDesc: "Hotel Numbers: un puzzle di numeri per rimettere a nuovo l'Hotel Faro, l'hotel di mio nonno in Calabria. Iscriviti per sapere quando esce.",
-    privacy: "privacy.html"
+    privacy: "privacy.html", terms: "terms.html", footTerms: "Condizioni d'uso"
   },
   en: {
     confTitle: "You're confirmed!", confText: "Thank you, you're on the list. I'll write as soon as the game is ready.",
@@ -345,7 +345,7 @@ var T = {
     eName: "Please enter your first name.", eEmail: "Please check your email address.", eDevice: "Please choose iPhone or Android.",
     eSoon: "Sign-ups open very soon: please try again in a few days.", eNet: "Something went wrong. Please try again in a moment.",
     metaDesc: "Hotel Numbers: a number puzzle to restore the Hotel Faro, my grandfather's hotel in Calabria. Sign up to hear when it's out.",
-    privacy: "privacy-en.html"
+    privacy: "privacy-en.html", terms: "terms-en.html", footTerms: "Terms of use"
   },
   fr: {
     confTitle: "Inscription confirmée !", confText: "Merci, tu es sur la liste. Je t'écris dès que le jeu est prêt.",
@@ -377,7 +377,7 @@ var T = {
     eName: "Indique ton prénom.", eEmail: "Vérifie ton adresse e-mail.", eDevice: "Choisis iPhone ou Android.",
     eSoon: "Les inscriptions ouvrent très bientôt : réessaie dans quelques jours.", eNet: "Un problème est survenu. Réessaie dans un instant.",
     metaDesc: "Hotel Numbers : un puzzle de chiffres pour restaurer l'Hotel Faro, l'hôtel de mon grand-père en Calabre. Inscris-toi pour savoir quand il sort.",
-    privacy: "privacy-fr.html"
+    privacy: "privacy-fr.html", terms: "terms-fr.html", footTerms: "Conditions d'utilisation"
   },
   es: {
     confTitle: "¡Suscripción confirmada!", confText: "Gracias, ya estás en la lista. Te escribo en cuanto el juego esté listo.",
@@ -409,7 +409,7 @@ var T = {
     eName: "Escribe tu nombre.", eEmail: "Revisa la dirección de correo.", eDevice: "Elige iPhone o Android.",
     eSoon: "Las inscripciones abren muy pronto: vuelve a intentarlo en unos días.", eNet: "Algo ha fallado. Inténtalo de nuevo en un momento.",
     metaDesc: "Hotel Numbers: un puzle de números para restaurar el Hotel Faro, el hotel de mi abuelo en Calabria. Apúntate para saber cuándo sale.",
-    privacy: "privacy-es.html"
+    privacy: "privacy-es.html", terms: "terms-es.html", footTerms: "Condiciones de uso"
   },
   de: {
     confTitle: "Anmeldung bestätigt!", confText: "Danke, du stehst auf der Liste. Ich schreibe dir, sobald das Spiel fertig ist.",
@@ -441,7 +441,7 @@ var T = {
     eName: "Bitte gib deinen Vornamen ein.", eEmail: "Bitte prüfe deine E-Mail-Adresse.", eDevice: "Bitte wähle iPhone oder Android.",
     eSoon: "Die Anmeldung öffnet sehr bald: Bitte versuch es in ein paar Tagen noch einmal.", eNet: "Etwas hat nicht geklappt. Bitte versuch es gleich noch einmal.",
     metaDesc: "Hotel Numbers: ein Zahlenrätsel, um das Hotel Faro zu renovieren, das Hotel meines Großvaters in Kalabrien. Trag dich ein und erfahre, wann es erscheint.",
-    privacy: "privacy-de.html"
+    privacy: "privacy-de.html", terms: "terms-de.html", footTerms: "Nutzungsbedingungen"
   },
   pt: {
     confTitle: "Inscrição confirmada!", confText: "Obrigado, você está na lista. Escrevo assim que o jogo estiver pronto.",
@@ -473,7 +473,7 @@ var T = {
     eName: "Escreva seu nome.", eEmail: "Confira o endereço de e-mail.", eDevice: "Escolha iPhone ou Android.",
     eSoon: "As inscrições abrem muito em breve: tente de novo em alguns dias.", eNet: "Algo deu errado. Tente de novo daqui a pouco.",
     metaDesc: "Hotel Numbers: um quebra-cabeça de números para restaurar o Hotel Faro, o hotel do meu avô na Calábria. Inscreva-se para saber quando sai.",
-    privacy: "privacy-pt.html"
+    privacy: "privacy-pt.html", terms: "terms-pt.html", footTerms: "Termos de uso"
   }
 };
 
@@ -490,6 +490,7 @@ function setLang(l) {
   });
   document.querySelector('meta[name="description"]').setAttribute("content", t.metaDesc);
   document.getElementById("privacyLink").href = t.privacy + "#lista";
+  document.getElementById("termsLink").href = t.terms;
   document.getElementById("boardShot").src = "img/plancia_" + l + ".webp";
   document.getElementById("lang").value = l;
   document.getElementById("msg").className = "msg";
