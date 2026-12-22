@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hotel Numbers - Hotel Faro</title>
-<meta name="description" content="Hotel Numbers: a number puzzle to restore the Hotel Faro, my grandfather's hotel in Calabria. Sign up to hear when it's out.">
+<meta name="description" content="Hotel Numbers: a number puzzle to restore the Hotel Faro, my grandfather's hotel in Calabria. Pre-order it on the App Store.">
 <meta property="og:title" content="Hotel Numbers">
 <meta property="og:description" content="A number puzzle to restore the Hotel Faro, one room at a time.">
 <meta property="og:image" content="https://hotelnumbersgame-coder.github.io/img/stanza_ristorante.webp">
@@ -60,6 +60,21 @@
   .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #9b6f25; }
   .soon { margin: 18px 0 0; font-size: 14px; color: #d9cdb4; }
 
+  /* tasti degli store */
+  .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 18px; margin-top: 8px; }
+  .store { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .tag { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #3a2709;
+         background: linear-gradient(180deg, #ecc678, var(--gold)); padding: 5px 12px; border-radius: 999px; line-height: 1.2; }
+  .badge { display: flex; align-items: center; gap: 10px; width: 220px; height: 60px; padding: 0 20px 0 16px;
+           background: #000; color: #fff; border: 1.5px solid #a6a6a6; border-radius: 12px; text-decoration: none; text-align: left;
+           box-shadow: 0 10px 22px rgba(0,0,0,.28); }
+  .badge svg { width: 30px; height: 30px; flex: none; }
+  .badge small { display: block; font: 700 12px/1.1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: .01em; }
+  .badge b { display: block; font: 600 24px/1.05 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: -.01em; white-space: nowrap; }
+  a.badge:hover { background: #1a1a1a; }
+  a.badge:active { transform: translateY(2px); }
+  .badge.off { cursor: default; opacity: .72; }
+
   section { padding: 72px 0; }
   .two { display: grid; gap: 40px; align-items: center; }
   @media (min-width: 820px) { .two { grid-template-columns: 1fr 1fr; gap: 56px; } }
@@ -100,40 +115,14 @@
   .gallery figcaption { text-align: center; font-size: 14px; color: var(--muted); margin-top: 8px; letter-spacing: .03em; }
   @media (max-width: 760px) { .gallery { grid-template-columns: 1fr 1fr; } }
 
-  /* iscrizione */
-  .signup { background: linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%); }
-  .card { max-width: 560px; margin: 0 auto; background: #fffaf0; border: 1px solid var(--line); border-radius: 20px;
-          padding: 32px 24px 26px; box-shadow: 0 24px 50px -28px rgba(80,55,20,.5); }
-  .card h2 { font-size: clamp(26px, 4vw, 32px); text-align: center; margin-bottom: 8px; }
-  .card p.sub { text-align: center; color: var(--muted); margin: 0 0 24px; }
-  .req::after { content: " *"; color: #b5523b; }
-  label.f { display: block; font-size: 14px; color: var(--teal); margin: 0 0 6px; letter-spacing: .02em; }
-  .field { margin-bottom: 16px; }
-  input[type=text], input[type=email] { width: 100%; font: 700 17px "Nunito", sans-serif; color: var(--ink);
-         padding: 14px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; }
-  input[type=text]:focus, input[type=email]:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,149,61,.2); }
-  .check { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border: 1.5px solid var(--line); border-radius: 12px;
-           background: #fff; cursor: pointer; margin-bottom: 16px; }
-  .check input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--teal); flex: none; }
-  .check small { display: block; color: var(--muted); font-size: 14px; font-weight: 700; }
-  .devices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border: 0; padding: 0; margin: 0 0 18px; }
-  .devices legend { font-size: 14px; color: var(--teal); margin-bottom: 6px; padding: 0; }
-  .devices label { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 10px; border: 1.5px solid var(--line);
-                   border-radius: 12px; background: #fff; cursor: pointer; }
-  .devices input { accent-color: var(--teal); width: 18px; height: 18px; margin: 0; }
-  .devices label:has(input:checked) { border-color: var(--teal); background: #eef5f4; }
-  .card .btn { width: 100%; font-size: 18px; }
-  .card .btn[disabled] { opacity: .6; cursor: default; }
-  .legal { font-size: 13px; color: var(--muted); margin: 14px 0 0; text-align: center; line-height: 1.5; }
-  .msg { display: none; border-radius: 12px; padding: 14px; margin-top: 14px; font-size: 15px; text-align: center; }
-  .msg.err { display: block; background: #fbe9e6; color: var(--err); }
-  .hp { position: absolute; left: -5000px; }
-  .done { display: none; text-align: center; }
-  .done img { width: 120px; margin: 0 auto 14px; }
-  .done h2 { margin-bottom: 10px; }
-  .done p { color: var(--muted); margin: 0; }
-  .card.sent form, .card.sent .intro { display: none; }
-  .card.sent .done { display: block; }
+
+  /* preordine in fondo */
+  .get { background: linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%); text-align: center; }
+  .get .card { max-width: 620px; margin: 0 auto; background: var(--teal); color: #f3ead8; border-radius: 20px;
+               padding: 36px 24px 34px; box-shadow: 0 24px 50px -28px rgba(20,40,50,.7); }
+  .get img.faro { width: 84px; margin: 0 auto 12px; }
+  .get h2 { color: #fff; font-size: clamp(26px, 4vw, 32px); margin-bottom: 8px; }
+  .get p.sub { margin: 0 auto 22px; max-width: 460px; color: #d9cdb4; }
 
   footer { background: var(--teal); color: #cfc3a8; padding: 36px 0 44px; font-size: 14px; }
   footer .wrap { display: grid; gap: 14px; text-align: center; }
@@ -164,8 +153,23 @@
     <img class="plate" src="img/titolo.webp" alt="Hotel Numbers" width="640" height="198">
     <h1 data-t="heroTitle" data-html>A number puzzle to bring <em>my grandfather's hotel</em> back to life</h1>
     <p class="lead" data-t="heroLead">Easy sums that still make you think, one level at a time. And with every level, the Hotel Faro gets a little more beautiful.</p>
-    <a class="btn" href="#iscriviti" data-t="heroCta">Tell me when it's out</a>
-    <p class="soon" data-t="heroSoon">Coming to iPhone and Android - free</p>
+    <div class="stores">
+      <div class="store">
+        <span class="tag" data-t="tagIos">From 20 January</span>
+        <a class="badge appStoreLink" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+          <span><small data-t="badgeIos">Pre-order on the</small><b>App Store</b></span>
+        </a>
+      </div>
+      <div class="store">
+        <span class="tag" data-t="tagAndroid">Coming soon</span>
+        <span class="badge off" aria-disabled="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z"/><path fill="#00f076" d="M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z"/><path fill="#ffc900" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z"/><path fill="#ff3a44" d="M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>
+          <span><small data-t="badgeAndroid">Soon on</small><b>Google Play</b></span>
+        </span>
+      </div>
+    </div>
+    <p class="soon" data-t="heroSoon">Free to download</p>
   </div>
 </div>
 
@@ -219,44 +223,28 @@
   </div>
 </section>
 
-<section class="signup" id="iscriviti">
+<section class="get" id="scarica">
   <div class="wrap">
-    <div class="card" id="card">
-      <div class="intro">
-        <p class="eyebrow" style="text-align:center" data-t="formEyebrow">Waiting list</p>
-        <h2 data-t="formTitle">Want to know when it's out?</h2>
-        <p class="sub" data-t="formSub">I'll write to you just once, at launch. If you like, you can also try it before everyone else.</p>
+    <div class="card">
+      <img class="faro" src="img/faro.webp" alt="" width="84" height="84" loading="lazy">
+      <h2 data-t="getTitle">Pre-order it now</h2>
+      <p class="sub" data-t="getSub">It comes out on 20 January on iPhone and iPad, and it downloads by itself on launch day. Android is coming soon.</p>
+    <div class="stores">
+      <div class="store">
+        <span class="tag" data-t="tagIos">From 20 January</span>
+        <a class="badge appStoreLink" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+          <span><small data-t="badgeIos">Pre-order on the</small><b>App Store</b></span>
+        </a>
       </div>
-      <form id="form" novalidate>
-        <div class="field">
-          <label class="f req" for="name" data-t="fName">First name</label>
-          <input type="text" id="name" autocomplete="given-name" maxlength="60" required>
-        </div>
-        <div class="field">
-          <label class="f req" for="email" data-t="fEmail">Email</label>
-          <input type="email" id="email" autocomplete="email" inputmode="email" maxlength="120" required>
-        </div>
-        <label class="check">
-          <input type="checkbox" id="beta">
-          <span><span data-t="fBeta">I'd like to try the game early</span>
-          <small data-t="fBetaHint">I'll send you an invite to the test version before release.</small></span>
-        </label>
-        <fieldset class="devices">
-          <legend class="req" data-t="fDevice">Which phone do you use?</legend>
-          <label><input type="radio" name="device" value="iPhone"> iPhone</label>
-          <label><input type="radio" name="device" value="Android"> Android</label>
-        </fieldset>
-        <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn" type="submit" id="send" data-t="fSend">Sign me up</button>
-        <div class="msg" id="msg" role="alert"></div>
-        <p class="legal"><span data-t="fLegal">We'll send you an email to confirm your sign-up. You can unsubscribe at any time with one click. No spam, and we never pass your details on.</span>
-          <a id="privacyLink" href="privacy-en.html#lista" data-t="fPrivacy">Privacy</a></p>
-      </form>
-      <div class="done" aria-live="polite">
-        <img src="img/faro.webp" alt="" width="120" height="120">
-        <h2 data-t="doneTitle">Almost done!</h2>
-        <p data-t="doneText">I've sent you an email: open the link inside to confirm. If you can't find it, check your spam or promotions folder.</p>
+      <div class="store">
+        <span class="tag" data-t="tagAndroid">Coming soon</span>
+        <span class="badge off" aria-disabled="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z"/><path fill="#00f076" d="M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z"/><path fill="#ffc900" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z"/><path fill="#ff3a44" d="M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>
+          <span><small data-t="badgeAndroid">Soon on</small><b>Google Play</b></span>
+        </span>
       </div>
+    </div>
     </div>
   </div>
 </section>
@@ -277,18 +265,22 @@
 </footer>
 
 <script>
-/* ===== Collegamento a Brevo =====
-   Incolla qui l'indirizzo del modulo Brevo (quello che inizia con https://...sibforms.com/serve/...).
-   Finché è vuoto, il modulo non invia niente e mostra un avviso. */
-var BREVO_FORM_URL = "https://540be477.sibforms.com/serve/MUIFAP4fASIVSypEvxgTF8DTtZrEaw1bau6ZCR9YEwcUWm6pu1JDWxyz8a3xnH3ZwwDszsL3-KobySKqJ0gfn9e5ls7rt-JIIW0wfPyxQQ9Q_bbIZQO6ZCW-3Bwn5cXmMlAtVppNvKkucu6eo0Na8CQl_3ekPB6Fe-XJjnzrDH9VUqWK-4jNI3YjBWdu60550BW0hijZQQFSu7iqvA==";
+/* Indirizzo della pagina App Store (preordine) */
+var APP_STORE_URL = "APP_STORE_URL";
 
 var T = {
   it: {
-    confTitle: "Iscrizione confermata!", confText: "Grazie, sei nella lista. Ti scrivo appena il gioco è pronto.",
+    heroSoon: "Gratis da scaricare",
+    tagIos: "Dal 20 gennaio",
+    badgeIos: "Preordina su",
+    tagAndroid: "In arrivo",
+    badgeAndroid: "Presto su",
+    getTitle: "Preordinalo adesso",
+    getSub: "Esce il 20 gennaio su iPhone e iPad e il giorno dell'uscita si scarica da solo. Su Android arriva presto.",
+    metaDesc: "Hotel Numbers: un puzzle di numeri per rimettere a nuovo l'Hotel Faro, l'hotel di mio nonno in Calabria. Preordinalo su App Store.",
     r1: "Reception", r2: "Sala ristorante", r3: "Area divani", r4: "Camera lusso", r5: "Bagno lusso", r6: "Balcone con tavolini", r7: "Giardino sul retro", r8: "Campo da tennis",
     heroTitle: "Un puzzle di numeri per rimettere a nuovo <em>l'hotel di mio nonno</em>",
     heroLead: "Somme facili che però fanno pensare, un livello alla volta. E a ogni livello l'Hotel Faro torna un po' più bello.",
-    heroCta: "Avvisami quando esce", heroSoon: "In arrivo su iPhone e Android - gratis",
     storyEyebrow: "Una storia vera", storyTitle: "L'Hotel Faro, a una strada dal mare",
     story1: "Nel 1971 mio nonno Lorenzo aprì un piccolo hotel a Portigliola, in Calabria, a una strada dal mar Ionio. Lo chiamò Faro. All'inizio era tutto bianco, e intorno c'era poco altro.",
     story2: "Il nonno era maestro di matematica alle elementari. In hotel faceva di tutto, dall'elettricista all'idraulico, e con la nonna Tita lo mandava avanti. I clienti arrivavano come ospiti e ripartivano amici.",
@@ -300,27 +292,21 @@ var T = {
     p3t: "Restaura l'Hotel Faro", p3: "Con le monete che guadagni rimetti a nuovo 20 stanze, dalla lobby al campo da tennis. Ogni restauro ne sblocca di nuovi.",
     p4t: "Una sfida al giorno", p4: "Ogni settimana 7 sfide gratis, una al giorno, con un ospite speciale.",
     roomsTitle: "Stanza dopo stanza", roomsSub: "Alcune delle 20 stanze dell'Hotel Faro, come diventano nel gioco.",
-    formEyebrow: "Lista d'attesa", formTitle: "Vuoi sapere quando esce?",
-    formSub: "Ti scrivo una sola volta al lancio. Se vuoi, puoi anche provarlo prima degli altri.",
-    fName: "Nome", fEmail: "Email", fBeta: "Voglio provare il gioco in anteprima",
-    fBetaHint: "Ti mando l'invito per la versione di prova, prima dell'uscita.",
-    fDevice: "Che telefono usi?", fSend: "Iscrivimi",
-    fLegal: "Ti mandiamo un'email per confermare l'iscrizione. Puoi cancellarti quando vuoi con un clic. Niente spam e nessuna cessione a terzi.",
-    fPrivacy: "Privacy",
-    doneTitle: "Quasi fatto!",
-    doneText: "Ti ho mandato un'email: apri il link che c'è dentro per confermare. Se non la trovi, guarda nella cartella spam o promozioni.",
     footSupport: "Assistenza e domande:", footHelp: "Assistenza",
-    eName: "Scrivi il tuo nome.", eEmail: "Controlla l'indirizzo email.", eDevice: "Scegli iPhone o Android.",
-    eSoon: "Le iscrizioni aprono tra pochissimo: riprova tra qualche giorno.", eNet: "Qualcosa non ha funzionato. Riprova tra un attimo.",
-    metaDesc: "Hotel Numbers: un puzzle di numeri per rimettere a nuovo l'Hotel Faro, l'hotel di mio nonno in Calabria. Iscriviti per sapere quando esce.",
-    privacy: "privacy.html", terms: "terms.html", footTerms: "Condizioni d'uso"
+    terms: "terms.html", footTerms: "Condizioni d'uso"
   },
   en: {
-    confTitle: "You're confirmed!", confText: "Thank you, you're on the list. I'll write as soon as the game is ready.",
+    heroSoon: "Free to download",
+    tagIos: "From 20 January",
+    badgeIos: "Pre-order on the",
+    tagAndroid: "Coming soon",
+    badgeAndroid: "Soon on",
+    getTitle: "Pre-order it now",
+    getSub: "It comes out on 20 January on iPhone and iPad, and it downloads by itself on launch day. Android is coming soon.",
+    metaDesc: "Hotel Numbers: a number puzzle to restore the Hotel Faro, my grandfather's hotel in Calabria. Pre-order it on the App Store.",
     r1: "Front desk", r2: "Dining room", r3: "Lounge", r4: "Deluxe room", r5: "Deluxe bathroom", r6: "Terrace with tables", r7: "Back garden", r8: "Tennis court",
     heroTitle: "A number puzzle to bring <em>my grandfather's hotel</em> back to life",
     heroLead: "Easy sums that still make you think, one level at a time. And with every level, the Hotel Faro gets a little more beautiful.",
-    heroCta: "Tell me when it's out", heroSoon: "Coming to iPhone and Android - free",
     storyEyebrow: "A true story", storyTitle: "The Hotel Faro, one street from the sea",
     story1: "In 1971 my grandfather Lorenzo opened a small hotel in Portigliola, in Calabria, one street away from the Ionian Sea. He named it Faro, \"lighthouse\". It was all white at first, and there wasn't much else around.",
     story2: "Grandpa taught maths at a primary school. At the hotel he did everything, from electrician to plumber, and ran it together with Grandma Tita. Guests arrived as customers and left as friends.",
@@ -332,27 +318,21 @@ var T = {
     p3t: "Restore the Hotel Faro", p3: "Spend the coins you earn to restore 20 rooms, from the lobby to the tennis court. Each restoration unlocks new ones.",
     p4t: "A new challenge every day", p4: "Every week there are 7 free challenges, one a day, with a special guest.",
     roomsTitle: "Room by room", roomsSub: "A few of the Hotel Faro's 20 rooms, as they turn out in the game.",
-    formEyebrow: "Waiting list", formTitle: "Want to know when it's out?",
-    formSub: "I'll write to you just once, at launch. If you like, you can also try it before everyone else.",
-    fName: "First name", fEmail: "Email", fBeta: "I'd like to try the game early",
-    fBetaHint: "I'll send you an invite to the test version before release.",
-    fDevice: "Which phone do you use?", fSend: "Sign me up",
-    fLegal: "We'll send you an email to confirm your sign-up. You can unsubscribe at any time with one click. No spam, and we never pass your details on.",
-    fPrivacy: "Privacy",
-    doneTitle: "Almost done!",
-    doneText: "I've sent you an email: open the link inside to confirm. If you can't find it, check your spam or promotions folder.",
     footSupport: "Support and questions:", footHelp: "Help",
-    eName: "Please enter your first name.", eEmail: "Please check your email address.", eDevice: "Please choose iPhone or Android.",
-    eSoon: "Sign-ups open very soon: please try again in a few days.", eNet: "Something went wrong. Please try again in a moment.",
-    metaDesc: "Hotel Numbers: a number puzzle to restore the Hotel Faro, my grandfather's hotel in Calabria. Sign up to hear when it's out.",
-    privacy: "privacy-en.html", terms: "terms-en.html", footTerms: "Terms of use"
+    terms: "terms-en.html", footTerms: "Terms of use"
   },
   fr: {
-    confTitle: "Inscription confirmée !", confText: "Merci, tu es sur la liste. Je t'écris dès que le jeu est prêt.",
+    heroSoon: "Téléchargement gratuit",
+    tagIos: "Dès le 20 janvier",
+    badgeIos: "Précommander sur l'",
+    tagAndroid: "Bientôt",
+    badgeAndroid: "Bientôt sur",
+    getTitle: "Précommande-le dès maintenant",
+    getSub: "Il sort le 20 janvier sur iPhone et iPad, et il se télécharge tout seul le jour de la sortie. Sur Android, c'est pour bientôt.",
+    metaDesc: "Hotel Numbers : un puzzle de chiffres pour restaurer l'Hotel Faro, l'hôtel de mon grand-père en Calabre. Précommande-le sur l'App Store.",
     r1: "Réception", r2: "Salle de restaurant", r3: "Salon", r4: "Chambre de luxe", r5: "Salle de bains de luxe", r6: "Balcon avec tables", r7: "Jardin de derrière", r8: "Court de tennis",
     heroTitle: "Un puzzle de chiffres pour redonner vie <em>à l'hôtel de mon grand-père</em>",
     heroLead: "Des additions simples qui font quand même réfléchir, un niveau à la fois. Et à chaque niveau, l'Hotel Faro retrouve un peu de son éclat.",
-    heroCta: "Prévenez-moi à la sortie", heroSoon: "Bientôt sur iPhone et Android - gratuit",
     storyEyebrow: "Une histoire vraie", storyTitle: "L'Hotel Faro, à une rue de la mer",
     story1: "En 1971, mon grand-père Lorenzo a ouvert un petit hôtel à Portigliola, en Calabre, à une rue de la mer Ionienne. Il l'a appelé Faro, « phare ». Au début il était tout blanc, et autour il n'y avait presque rien.",
     story2: "Grand-père était instituteur et enseignait les maths à l'école primaire. À l'hôtel il faisait tout, de l'électricien au plombier, et le tenait avec grand-mère Tita. Les clients arrivaient en clients et repartaient en amis.",
@@ -364,27 +344,21 @@ var T = {
     p3t: "Restaure l'Hotel Faro", p3: "Avec les pièces d'or gagnées, tu remets à neuf 20 espaces de l'hôtel, du hall au court de tennis. Chaque rénovation en débloque d'autres.",
     p4t: "Un défi chaque jour", p4: "Chaque semaine, 7 défis gratuits, un par jour, avec un client spécial.",
     roomsTitle: "Pièce après pièce", roomsSub: "Quelques-uns des 20 espaces de l'Hotel Faro, tels qu'ils deviennent dans le jeu.",
-    formEyebrow: "Liste d'attente", formTitle: "Envie de savoir quand il sort ?",
-    formSub: "Je t'écris une seule fois, à la sortie. Si tu veux, tu peux aussi l'essayer avant tout le monde.",
-    fName: "Prénom", fEmail: "E-mail", fBeta: "Je veux essayer le jeu en avant-première",
-    fBetaHint: "Je t'enverrai une invitation à la version de test avant la sortie.",
-    fDevice: "Quel téléphone utilises-tu ?", fSend: "Je m'inscris",
-    fLegal: "Nous t'envoyons un e-mail pour confirmer ton inscription. Tu peux te désinscrire à tout moment en un clic. Pas de spam, et tes données ne sont jamais cédées.",
-    fPrivacy: "Confidentialité",
-    doneTitle: "Presque fini !",
-    doneText: "Je t'ai envoyé un e-mail : ouvre le lien qu'il contient pour confirmer. Si tu ne le trouves pas, regarde dans les spams ou les promotions.",
     footSupport: "Assistance et questions :", footHelp: "Aide",
-    eName: "Indique ton prénom.", eEmail: "Vérifie ton adresse e-mail.", eDevice: "Choisis iPhone ou Android.",
-    eSoon: "Les inscriptions ouvrent très bientôt : réessaie dans quelques jours.", eNet: "Un problème est survenu. Réessaie dans un instant.",
-    metaDesc: "Hotel Numbers : un puzzle de chiffres pour restaurer l'Hotel Faro, l'hôtel de mon grand-père en Calabre. Inscris-toi pour savoir quand il sort.",
-    privacy: "privacy-fr.html", terms: "terms-fr.html", footTerms: "Conditions d'utilisation"
+    terms: "terms-fr.html", footTerms: "Conditions d'utilisation"
   },
   es: {
-    confTitle: "¡Suscripción confirmada!", confText: "Gracias, ya estás en la lista. Te escribo en cuanto el juego esté listo.",
+    heroSoon: "Gratis para descargar",
+    tagIos: "Desde el 20 de enero",
+    badgeIos: "Resérvalo en el",
+    tagAndroid: "Muy pronto",
+    badgeAndroid: "Pronto en",
+    getTitle: "Resérvalo ya",
+    getSub: "Sale el 20 de enero en iPhone y iPad, y el día del lanzamiento se descarga solo. A Android llega muy pronto.",
+    metaDesc: "Hotel Numbers: un puzle de números para restaurar el Hotel Faro, el hotel de mi abuelo en Calabria. Resérvalo en el App Store.",
     r1: "Recepción", r2: "Comedor", r3: "Zona de sofás", r4: "Habitación de lujo", r5: "Baño de lujo", r6: "Balcón con mesitas", r7: "Jardín trasero", r8: "Pista de tenis",
     heroTitle: "Un puzle de números para devolverle la vida <em>al hotel de mi abuelo</em>",
     heroLead: "Sumas fáciles que aun así te hacen pensar, nivel a nivel. Y con cada nivel, el Hotel Faro vuelve a estar un poco más bonito.",
-    heroCta: "Avísame cuando salga", heroSoon: "Muy pronto en iPhone y Android - gratis",
     storyEyebrow: "Una historia real", storyTitle: "El Hotel Faro, a una calle del mar",
     story1: "En 1971 mi abuelo Lorenzo abrió un pequeño hotel en Portigliola, en Calabria, a una calle del mar Jónico. Lo llamó Faro. Al principio era todo blanco, y alrededor no había casi nada.",
     story2: "El abuelo era maestro de matemáticas en primaria. En el hotel lo hacía todo, de electricista a fontanero, y lo sacaba adelante con la abuela Tita. Los clientes llegaban como huéspedes y se iban como amigos.",
@@ -396,27 +370,21 @@ var T = {
     p3t: "Restaura el Hotel Faro", p3: "Con las monedas que ganas renuevas 20 estancias, del vestíbulo a la pista de tenis. Cada reforma desbloquea otras nuevas.",
     p4t: "Un reto cada día", p4: "Cada semana hay 7 retos gratis, uno al día, con un huésped especial.",
     roomsTitle: "Habitación a habitación", roomsSub: "Algunas de las 20 estancias del Hotel Faro, tal como quedan en el juego.",
-    formEyebrow: "Lista de espera", formTitle: "¿Quieres saber cuándo sale?",
-    formSub: "Te escribo una sola vez, el día del lanzamiento. Si quieres, también puedes probarlo antes que nadie.",
-    fName: "Nombre", fEmail: "Correo electrónico", fBeta: "Quiero probar el juego antes del lanzamiento",
-    fBetaHint: "Te enviaré la invitación a la versión de prueba antes de que salga.",
-    fDevice: "¿Qué teléfono usas?", fSend: "Apúntame",
-    fLegal: "Te enviamos un correo para confirmar la suscripción. Puedes darte de baja cuando quieras con un clic. Nada de spam y nunca cedemos tus datos.",
-    fPrivacy: "Privacidad",
-    doneTitle: "¡Casi listo!",
-    doneText: "Te he enviado un correo: abre el enlace que contiene para confirmar. Si no lo encuentras, mira en spam o promociones.",
     footSupport: "Ayuda y preguntas:", footHelp: "Ayuda",
-    eName: "Escribe tu nombre.", eEmail: "Revisa la dirección de correo.", eDevice: "Elige iPhone o Android.",
-    eSoon: "Las inscripciones abren muy pronto: vuelve a intentarlo en unos días.", eNet: "Algo ha fallado. Inténtalo de nuevo en un momento.",
-    metaDesc: "Hotel Numbers: un puzle de números para restaurar el Hotel Faro, el hotel de mi abuelo en Calabria. Apúntate para saber cuándo sale.",
-    privacy: "privacy-es.html", terms: "terms-es.html", footTerms: "Condiciones de uso"
+    terms: "terms-es.html", footTerms: "Condiciones de uso"
   },
   de: {
-    confTitle: "Anmeldung bestätigt!", confText: "Danke, du stehst auf der Liste. Ich schreibe dir, sobald das Spiel fertig ist.",
+    heroSoon: "Kostenlos herunterladen",
+    tagIos: "Ab 20. Januar",
+    badgeIos: "Vorbestellen im",
+    tagAndroid: "Demnächst",
+    badgeAndroid: "Bald bei",
+    getTitle: "Jetzt vorbestellen",
+    getSub: "Es erscheint am 20. Januar für iPhone und iPad und lädt sich am Erscheinungstag von selbst herunter. Für Android kommt es bald.",
+    metaDesc: "Hotel Numbers: ein Zahlenrätsel, um das Hotel Faro zu renovieren, das Hotel meines Großvaters in Kalabrien. Jetzt im App Store vorbestellen.",
     r1: "Rezeption", r2: "Speisesaal", r3: "Sofaecke", r4: "Deluxe-Zimmer", r5: "Deluxe-Bad", r6: "Balkon mit Tischen", r7: "Garten hinterm Haus", r8: "Tennisplatz",
     heroTitle: "Ein Zahlenrätsel, das <em>dem Hotel meines Großvaters</em> neues Leben schenkt",
     heroLead: "Einfache Summen, die trotzdem zum Nachdenken bringen, Level für Level. Und mit jedem Level wird das Hotel Faro wieder ein Stück schöner.",
-    heroCta: "Sag mir Bescheid, wenn es da ist", heroSoon: "Bald für iPhone und Android - kostenlos",
     storyEyebrow: "Eine wahre Geschichte", storyTitle: "Das Hotel Faro, eine Straße vom Meer entfernt",
     story1: "Im Jahr 1971 eröffnete mein Großvater Lorenzo ein kleines Hotel in Portigliola in Kalabrien, nur eine Straße vom Ionischen Meer entfernt. Er nannte es Faro, „Leuchtturm“. Anfangs war es ganz weiß, und ringsum gab es kaum etwas.",
     story2: "Opa war Mathelehrer an der Grundschule. Im Hotel machte er alles, vom Elektriker bis zum Klempner, und führte es zusammen mit Oma Tita. Die Gäste kamen als Kunden und gingen als Freunde.",
@@ -428,27 +396,21 @@ var T = {
     p3t: "Renoviere das Hotel Faro", p3: "Mit den verdienten Münzen renovierst du 20 Räume, von der Lobby bis zum Tennisplatz. Jede Renovierung schaltet neue frei.",
     p4t: "Jeden Tag eine Challenge", p4: "Jede Woche gibt es 7 Gratis-Challenges, eine pro Tag, mit einem besonderen Gast.",
     roomsTitle: "Raum für Raum", roomsSub: "Einige der 20 Räume des Hotel Faro, wie sie im Spiel werden.",
-    formEyebrow: "Warteliste", formTitle: "Willst du wissen, wann es erscheint?",
-    formSub: "Ich schreibe dir nur einmal, zum Start. Wenn du magst, kannst du es auch vor allen anderen ausprobieren.",
-    fName: "Vorname", fEmail: "E-Mail", fBeta: "Ich möchte das Spiel vorab testen",
-    fBetaHint: "Ich schicke dir vor dem Start eine Einladung zur Testversion.",
-    fDevice: "Welches Handy nutzt du?", fSend: "Eintragen",
-    fLegal: "Wir schicken dir eine E-Mail, um die Anmeldung zu bestätigen. Du kannst dich jederzeit mit einem Klick abmelden. Kein Spam, keine Weitergabe an Dritte.",
-    fPrivacy: "Datenschutz",
-    doneTitle: "Fast geschafft!",
-    doneText: "Ich habe dir eine E-Mail geschickt: Öffne den Link darin, um zu bestätigen. Wenn du sie nicht findest, schau im Spam- oder Werbeordner nach.",
     footSupport: "Hilfe und Fragen:", footHelp: "Hilfe",
-    eName: "Bitte gib deinen Vornamen ein.", eEmail: "Bitte prüfe deine E-Mail-Adresse.", eDevice: "Bitte wähle iPhone oder Android.",
-    eSoon: "Die Anmeldung öffnet sehr bald: Bitte versuch es in ein paar Tagen noch einmal.", eNet: "Etwas hat nicht geklappt. Bitte versuch es gleich noch einmal.",
-    metaDesc: "Hotel Numbers: ein Zahlenrätsel, um das Hotel Faro zu renovieren, das Hotel meines Großvaters in Kalabrien. Trag dich ein und erfahre, wann es erscheint.",
-    privacy: "privacy-de.html", terms: "terms-de.html", footTerms: "Nutzungsbedingungen"
+    terms: "terms-de.html", footTerms: "Nutzungsbedingungen"
   },
   pt: {
-    confTitle: "Inscrição confirmada!", confText: "Obrigado, você está na lista. Escrevo assim que o jogo estiver pronto.",
+    heroSoon: "Grátis para baixar",
+    tagIos: "A partir de 20 de janeiro",
+    badgeIos: "Reserve na",
+    tagAndroid: "Em breve",
+    badgeAndroid: "Em breve no",
+    getTitle: "Reserve agora",
+    getSub: "Sai em 20 de janeiro para iPhone e iPad, e no dia do lançamento é baixado sozinho. No Android chega em breve.",
+    metaDesc: "Hotel Numbers: um quebra-cabeça de números para restaurar o Hotel Faro, o hotel do meu avô na Calábria. Reserve na App Store.",
     r1: "Recepção", r2: "Salão do restaurante", r3: "Sala de estar", r4: "Quarto de luxo", r5: "Banheiro de luxo", r6: "Varanda com mesinhas", r7: "Jardim dos fundos", r8: "Quadra de tênis",
     heroTitle: "Um quebra-cabeça de números para dar vida nova <em>ao hotel do meu avô</em>",
     heroLead: "Somas fáceis que mesmo assim fazem pensar, um nível de cada vez. E a cada nível, o Hotel Faro fica um pouco mais bonito.",
-    heroCta: "Avise-me quando sair", heroSoon: "Em breve no iPhone e no Android - grátis",
     storyEyebrow: "Uma história real", storyTitle: "O Hotel Faro, a uma rua do mar",
     story1: "Em 1971, meu avô Lorenzo abriu um pequeno hotel em Portigliola, na Calábria, a uma rua do mar Jônico. Deu a ele o nome de Faro, \"farol\". No começo era todo branco, e em volta quase não havia nada.",
     story2: "O avô era professor de matemática no ensino fundamental. No hotel fazia de tudo, de eletricista a encanador, e tocava o negócio com a avó Tita. Os clientes chegavam como hóspedes e iam embora como amigos.",
@@ -460,20 +422,8 @@ var T = {
     p3t: "Restaure o Hotel Faro", p3: "Com as moedas que ganha, você reforma 20 ambientes, do saguão à quadra de tênis. Cada reforma libera novos.",
     p4t: "Um desafio por dia", p4: "Toda semana há 7 desafios grátis, um por dia, com um hóspede especial.",
     roomsTitle: "Cômodo por cômodo", roomsSub: "Alguns dos 20 ambientes do Hotel Faro, como ficam no jogo.",
-    formEyebrow: "Lista de espera", formTitle: "Quer saber quando sai?",
-    formSub: "Escrevo só uma vez, no lançamento. Se quiser, também pode experimentar antes de todo mundo.",
-    fName: "Nome", fEmail: "E-mail", fBeta: "Quero testar o jogo antes do lançamento",
-    fBetaHint: "Envio o convite para a versão de teste antes do lançamento.",
-    fDevice: "Qual celular você usa?", fSend: "Quero me inscrever",
-    fLegal: "Enviamos um e-mail para confirmar a inscrição. Você pode cancelar quando quiser com um clique. Sem spam e sem repassar seus dados a ninguém.",
-    fPrivacy: "Privacidade",
-    doneTitle: "Quase lá!",
-    doneText: "Enviei um e-mail: abra o link que está nele para confirmar. Se não encontrar, olhe no spam ou em promoções.",
     footSupport: "Ajuda e dúvidas:", footHelp: "Ajuda",
-    eName: "Escreva seu nome.", eEmail: "Confira o endereço de e-mail.", eDevice: "Escolha iPhone ou Android.",
-    eSoon: "As inscrições abrem muito em breve: tente de novo em alguns dias.", eNet: "Algo deu errado. Tente de novo daqui a pouco.",
-    metaDesc: "Hotel Numbers: um quebra-cabeça de números para restaurar o Hotel Faro, o hotel do meu avô na Calábria. Inscreva-se para saber quando sai.",
-    privacy: "privacy-pt.html", terms: "terms-pt.html", footTerms: "Termos de uso"
+    terms: "terms-pt.html", footTerms: "Termos de uso"
   }
 };
 
@@ -489,11 +439,10 @@ function setLang(l) {
     if (el.hasAttribute("data-html")) el.innerHTML = v; else el.textContent = v;
   });
   document.querySelector('meta[name="description"]').setAttribute("content", t.metaDesc);
-  document.getElementById("privacyLink").href = t.privacy + "#lista";
+  document.querySelectorAll(".appStoreLink").forEach(function (a) { a.href = APP_STORE_URL; });
   document.getElementById("termsLink").href = t.terms;
   document.getElementById("boardShot").src = "img/plancia_" + l + ".webp";
   document.getElementById("lang").value = l;
-  document.getElementById("msg").className = "msg";
   try { localStorage.setItem("hn_lang", l); } catch (e) {}
 }
 
@@ -506,49 +455,6 @@ function setLang(l) {
   document.getElementById("lang").addEventListener("change", function (e) { setLang(e.target.value); });
 })();
 
-var confirmed = new URLSearchParams(location.search).has("confermato");
-function showConfirmed() {
-  if (!confirmed) return;
-  var c = document.getElementById("card");
-  c.classList.add("sent");
-  c.querySelector(".done h2").textContent = T[current].confTitle;
-  c.querySelector(".done p").textContent = T[current].confText;
-}
-showConfirmed();
-if (confirmed) { document.getElementById("lang").addEventListener("change", showConfirmed); setTimeout(function () { document.getElementById("iscriviti").scrollIntoView(); }, 50); }
-
-(function form() {
-  var f = document.getElementById("form"), msg = document.getElementById("msg"), btn = document.getElementById("send");
-  function err(k) { msg.textContent = T[current][k]; msg.className = "msg err"; }
-  f.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var name = document.getElementById("name").value.trim();
-    var email = document.getElementById("email").value.trim();
-    var dev = f.querySelector('input[name="device"]:checked');
-    if (!name) return err("eName");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err("eEmail");
-    if (!dev) return err("eDevice");
-    if (document.getElementById("website").value) { document.getElementById("card").classList.add("sent"); return; }
-    if (!BREVO_FORM_URL) return err("eSoon");
-
-    var data = new FormData();
-    // Field names and values as in Leo's Brevo form (8 December): language
-    // and device are multiple-choice boxes, the tester box sends 1.
-    data.append("NOME", name);
-    data.append("EMAIL", email);
-    if (document.getElementById("beta").checked) data.append("ANTEPRIMA", "1");
-    data.append("TELEFONO[]", dev.value === "iPhone" ? "Apple" : "Android");
-    data.append("LINGUA[]", current.toUpperCase());
-    data.append("email_address_check", "");
-    data.append("locale", current);
-
-    btn.disabled = true;
-    fetch(BREVO_FORM_URL, { method: "POST", body: data, mode: "no-cors" })
-      .then(function () { document.getElementById("card").classList.add("sent"); })
-      .catch(function () { err("eNet"); })
-      .finally(function () { btn.disabled = false; });
-  });
-})();
 </script>
 </body>
 </html>
