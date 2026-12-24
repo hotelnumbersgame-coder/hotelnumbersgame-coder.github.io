@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="/gioca/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2A1C13">
+  <meta name="description" content="Hotel Numbers - Daily challenge. Same puzzle for everyone: can you beat it?">
+  <meta property="og:title" content="Hotel Numbers - Daily challenge">
+  <meta property="og:description" content="Today's puzzle is the same for everyone. Can you crack it?">
+  <meta property="og:image" content="https://hotelnumbersgame-coder.github.io/sfida/faro.png">
+  <meta name="robots" content="noindex">
+  <title>Hotel Numbers</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #2A1C13; overflow: hidden; }
+    #game { position: absolute; inset: 0; }
+    /* Recording with the face (?cam=1 bubble, ?cam=split face on top):
+       only on Leo's links, the public never sees the camera. */
+    #cam { position: fixed; z-index: 10; display: none; object-fit: cover;
+           transform: scaleX(-1); background: #000; touch-action: none;
+           border: 4px solid #C9A04E; box-shadow: 0 6px 18px rgba(0,0,0,.5); }
+    body.bubble #cam { display: block; border-radius: 50%; cursor: grab; }
+    body.split #cam { display: block; border: 0; box-shadow: none; cursor: default; }
+    #camBtn { position: fixed; z-index: 11; right: 10px; bottom: 10px; display: none;
+              width: 44px; height: 44px; border-radius: 22px; border: 2px solid #C9A04E;
+              background: rgba(42,28,19,.85); color: #fff; font-size: 20px; cursor: pointer; }
+    body.camlink #camBtn { display: block; }
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+  <video id="cam" autoplay muted playsinline></video>
+  <button id="camBtn" title="Camera">📷</button>
+  <script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var mode = q.get('cam');            // '1' = bubble, 'split' = face on top
+    var body = document.body, game = document.getElementById('game');
+    var cam = document.getElementById('cam'), btn = document.getElementById('camBtn');
+    var sizes = [0.26, 0.36, 0.48], size = 1, on = false, stream = null;
+    var pos = { x: null, y: null };
+
+    function layout() {
+      var w = innerWidth, h = innerHeight;
+      if (on && mode === 'split') {
+        // A 9:16 column: the face in the top third, the game below.
+        var colW = Math.min(w, h * 9 / 16), left = (w - colW) / 2, top = h * 0.26;
+        Object.assign(cam.style, { left: left + 'px', top: '0px', width: colW + 'px', height: top + 'px', borderRadius: '0' });
+        Object.assign(game.style, { left: left + 'px', top: top + 'px', width: colW + 'px', height: (h - top) + 'px', right: 'auto', bottom: 'auto' });
+      } else {
+        Object.assign(game.style, { left: '0', top: '0', width: '100%', height: '100%' });
+        var d = Math.round(Math.min(w, h * 9 / 19.5) * sizes[size]);
+        if (pos.x === null) { pos.x = w - d - 16; pos.y = 16; }
+        pos.x = Math.max(0, Math.min(w - d, pos.x)); pos.y = Math.max(0, Math.min(h - d, pos.y));
+        Object.assign(cam.style, { width: d + 'px', height: d + 'px', left: pos.x + 'px', top: pos.y + 'px', borderRadius: '50%' });
+      }
+    }
+
+    function start() {
+      if (!navigator.mediaDevices) return;
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 1280, height: 720 }, audio: false })
+        .then(function (s) {
+          stream = s; cam.srcObject = s; on = true;
+          body.classList.add(mode === 'split' ? 'split' : 'bubble');
+          layout();
+        })
+        .catch(function () { on = false; });
+    }
+    function stop() {
+      if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+      stream = null; on = false; body.classList.remove('split', 'bubble'); layout();
+    }
+
+    if (mode) {
+      body.classList.add('camlink');
+      btn.onclick = function () { on ? stop() : start(); };
+      // Drag the bubble anywhere; a tap without moving changes its size.
+      var drag = null;
+      cam.addEventListener('pointerdown', function (e) {
+        if (mode === 'split') return;
+        drag = { x: e.clientX, y: e.clientY, px: pos.x, py: pos.y, moved: false };
+        cam.setPointerCapture(e.pointerId);
+      });
+      cam.addEventListener('pointermove', function (e) {
+        if (!drag) return;
+        var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (Math.abs(dx) + Math.abs(dy) > 6) drag.moved = true;
+        pos.x = drag.px + dx; pos.y = drag.py + dy; layout();
+      });
+      cam.addEventListener('pointerup', function () {
+        if (drag && !drag.moved) { size = (size + 1) % sizes.length; layout(); }
+        drag = null;
+      });
+    }
+    addEventListener('resize', layout);
+    layout();
+
+    // The game draws inside #game, so the face can sit beside it.
+    window._camAutoStart = mode ? start : null;
+  })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
