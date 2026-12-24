@@ -53,10 +53,10 @@
     #signup fieldset { border: 0; padding: 0; margin: 12px 0 0; }
     #signup fieldset label { margin-right: 18px; font: 700 15px system-ui, sans-serif; }
     #signup .hp { position: absolute; left: -9999px; }
-    #signup button.send { display: block; width: 100%; margin-top: 16px; padding: 14px; border-radius: 30px;
+    #signup .send { display: block; width: 100%; margin-top: 16px; padding: 14px; border-radius: 30px;
                           border: 2.5px solid #2A1C13; box-shadow: 0 5px 0 #2A1C13; background: #13797C;
                           color: #fff; font: 900 18px system-ui, sans-serif; letter-spacing: .5px; cursor: pointer; }
-    #signup button.send:disabled { opacity: .6; }
+    #signup .send:disabled { opacity: .6; }
     #signup .close { position: absolute; top: 6px; right: 10px; border: 0; background: none;
                      font: 800 26px system-ui, sans-serif; color: #7A5634; cursor: pointer; }
     #signup .msg { min-height: 18px; margin-top: 10px; color: #B8352B; font: 700 14px system-ui, sans-serif; text-align: center; }
@@ -65,6 +65,10 @@
     #signup .done { display: none; text-align: center; }
     #signup.sent form { display: none; }
     #signup.sent .done { display: block; }
+    #signup .ios { display: none; margin-top: 14px; padding-top: 12px; border-top: 2px dashed #C9A97A; }
+    #signup.iphone .ios { display: block; }
+    #signup a.send { text-decoration: none; text-align: center; box-sizing: border-box; }
+    #signup .send.ghost { background: #F6EBD3; color: #2A1C13; }
   </style>
 </head>
 <body>
@@ -93,7 +97,12 @@
       <div class="done">
         <h2 data-t="doneTitle"></h2>
         <p data-t="doneText"></p>
-        <button class="send" type="button" data-t="ok"></button>
+        <div class="ios">
+          <p data-t="iosText"></p>
+          <a class="send" id="suBeta" target="_blank" rel="noopener" data-t="iosBeta"></a>
+          <a class="send ghost" id="suPreorder" target="_blank" rel="noopener" data-t="iosPreorder"></a>
+        </div>
+        <button class="send ghost" type="button" data-t="ok"></button>
       </div>
     </div>
   </div>
@@ -172,44 +181,54 @@
   // Same Brevo form and fields as the site's sign-up of 8 December:
   // ANTEPRIMA=1 because this is the beta, double opt-in by Brevo.
   (function () {
+    // Public TestFlight link (Leo, 24 December), capped at 100 testers in
+    // App Store Connect: once full, TestFlight itself says so.
+    var TESTFLIGHT_URL = "https://testflight.apple.com/join/Ypdkg6YW";
+    var APP_STORE_URL = "https://apps.apple.com/app/hotel-numbers/id6836293353";
     var BREVO_FORM_URL = "https://540be477.sibforms.com/serve/MUIFAP4fASIVSypEvxgTF8DTtZrEaw1bau6ZCR9YEwcUWm6pu1JDWxyz8a3xnH3ZwwDszsL3-KobySKqJ0gfn9e5ls7rt-JIIW0wfPyxQQ9Q_bbIZQO6ZCW-3Bwn5cXmMlAtVppNvKkucu6eo0Na8CQl_3ekPB6Fe-XJjnzrDH9VUqWK-4jNI3YjBWdu60550BW0hijZQQFSu7iqvA==";
     var T = {
-      it: { title: "Provalo prima di tutti", lead: "Lasciami il tuo nome e ti mando l'invito alla versione di prova, prima dell'uscita.",
+      it: { iosText: "Con iPhone puoi entrare subito nella beta: si apre TestFlight, l'app di Apple per le versioni di prova. I posti sono 100. Preordina anche dall'App Store, così il 20 gennaio lo trovi già pronto.", iosBeta: "Entra nella beta", iosPreorder: "Preordina gratis",
+            title: "Provalo prima di tutti", lead: "Lasciami il tuo nome e ti mando l'invito alla versione di prova, prima dell'uscita.",
             fName: "Nome", fEmail: "Email", fDevice: "Che telefono usi?", fSend: "Iscrivimi",
             fLegal: "Ti mandiamo un'email per confermare l'iscrizione. Puoi cancellarti quando vuoi con un clic. Niente spam e nessuna cessione a terzi.",
             fPrivacy: "Privacy", doneTitle: "Quasi fatto!", ok: "OK",
             doneText: "Ti ho mandato un'email: apri il link che c'è dentro per confermare. Se non la trovi, guarda nella cartella spam o promozioni.",
             eName: "Scrivi il tuo nome.", eEmail: "Controlla l'indirizzo email.", eDevice: "Scegli iPhone o Android.",
             eNet: "Qualcosa non ha funzionato. Riprova tra un attimo.", privacy: "../privacy.html#lista" },
-      en: { title: "Play it before everyone", lead: "Leave me your name and I'll send you an invite to the test version before release.",
+      en: { iosText: "On iPhone you can join the beta right now: it opens TestFlight, Apple's app for test versions. There are 100 places. Pre-order on the App Store too, so it's ready for you on 20 January.", iosBeta: "Join the beta", iosPreorder: "Pre-order free",
+            title: "Play it before everyone", lead: "Leave me your name and I'll send you an invite to the test version before release.",
             fName: "First name", fEmail: "Email", fDevice: "Which phone do you use?", fSend: "Sign me up",
             fLegal: "We'll send you an email to confirm your sign-up. You can unsubscribe at any time with one click. No spam, and we never pass your details on.",
             fPrivacy: "Privacy", doneTitle: "Almost done!", ok: "OK",
             doneText: "I've sent you an email: open the link inside to confirm. If you can't find it, check your spam or promotions folder.",
             eName: "Please enter your first name.", eEmail: "Please check your email address.", eDevice: "Please choose iPhone or Android.",
             eNet: "Something went wrong. Please try again in a moment.", privacy: "../privacy-en.html#lista" },
-      fr: { title: "Joue avant tout le monde", lead: "Laisse-moi ton prénom et je t'enverrai une invitation à la version de test avant la sortie.",
+      fr: { iosText: "Sur iPhone, tu peux rejoindre la bêta tout de suite : ça ouvre TestFlight, l'app d'Apple pour les versions de test. Il y a 100 places. Précommande aussi sur l'App Store, pour l'avoir prêt le 20 janvier.", iosBeta: "Rejoindre la bêta", iosPreorder: "Précommander gratuitement",
+            title: "Joue avant tout le monde", lead: "Laisse-moi ton prénom et je t'enverrai une invitation à la version de test avant la sortie.",
             fName: "Prénom", fEmail: "E-mail", fDevice: "Quel téléphone utilises-tu ?", fSend: "Je m'inscris",
             fLegal: "Nous t'envoyons un e-mail pour confirmer ton inscription. Tu peux te désinscrire à tout moment en un clic. Pas de spam, et tes données ne sont jamais cédées.",
             fPrivacy: "Confidentialité", doneTitle: "Presque fini !", ok: "OK",
             doneText: "Je t'ai envoyé un e-mail : ouvre le lien qu'il contient pour confirmer. Si tu ne le trouves pas, regarde dans les spams ou les promotions.",
             eName: "Indique ton prénom.", eEmail: "Vérifie ton adresse e-mail.", eDevice: "Choisis iPhone ou Android.",
             eNet: "Un problème est survenu. Réessaie dans un instant.", privacy: "../privacy-fr.html#lista" },
-      es: { title: "Pruébalo antes que nadie", lead: "Déjame tu nombre y te enviaré la invitación a la versión de prueba antes de que salga.",
+      es: { iosText: "Con iPhone puedes entrar ya en la beta: se abre TestFlight, la app de Apple para versiones de prueba. Hay 100 plazas. Resérvalo también en la App Store y el 20 de enero lo tendrás listo.", iosBeta: "Entrar en la beta", iosPreorder: "Reservar gratis",
+            title: "Pruébalo antes que nadie", lead: "Déjame tu nombre y te enviaré la invitación a la versión de prueba antes de que salga.",
             fName: "Nombre", fEmail: "Correo electrónico", fDevice: "¿Qué teléfono usas?", fSend: "Apúntame",
             fLegal: "Te enviamos un correo para confirmar la suscripción. Puedes darte de baja cuando quieras con un clic. Nada de spam y nunca cedemos tus datos.",
             fPrivacy: "Privacidad", doneTitle: "¡Casi listo!", ok: "OK",
             doneText: "Te he enviado un correo: abre el enlace que contiene para confirmar. Si no lo encuentras, mira en spam o promociones.",
             eName: "Escribe tu nombre.", eEmail: "Revisa la dirección de correo.", eDevice: "Elige iPhone o Android.",
             eNet: "Algo ha fallado. Inténtalo de nuevo en un momento.", privacy: "../privacy-es.html#lista" },
-      de: { title: "Spiel es vor allen anderen", lead: "Gib mir deinen Vornamen, und ich schicke dir vor dem Start eine Einladung zur Testversion.",
+      de: { iosText: "Mit dem iPhone kannst du sofort in die Beta: Es öffnet sich TestFlight, Apples App für Testversionen. Es gibt 100 Plätze. Bestell es auch im App Store vor, dann ist es am 20. Januar bereit.", iosBeta: "Zur Beta", iosPreorder: "Gratis vorbestellen",
+            title: "Spiel es vor allen anderen", lead: "Gib mir deinen Vornamen, und ich schicke dir vor dem Start eine Einladung zur Testversion.",
             fName: "Vorname", fEmail: "E-Mail", fDevice: "Welches Handy nutzt du?", fSend: "Eintragen",
             fLegal: "Wir schicken dir eine E-Mail, um die Anmeldung zu bestätigen. Du kannst dich jederzeit mit einem Klick abmelden. Kein Spam, keine Weitergabe an Dritte.",
             fPrivacy: "Datenschutz", doneTitle: "Fast geschafft!", ok: "OK",
             doneText: "Ich habe dir eine E-Mail geschickt: Öffne den Link darin, um zu bestätigen. Wenn du sie nicht findest, schau im Spam- oder Werbeordner nach.",
             eName: "Bitte gib deinen Vornamen ein.", eEmail: "Bitte prüfe deine E-Mail-Adresse.", eDevice: "Bitte wähle iPhone oder Android.",
             eNet: "Etwas hat nicht geklappt. Bitte versuch es gleich noch einmal.", privacy: "../privacy-de.html#lista" },
-      pt: { title: "Jogue antes de todo mundo", lead: "Deixe seu nome e eu envio o convite para a versão de teste antes do lançamento.",
+      pt: { iosText: "No iPhone você já pode entrar no beta: abre o TestFlight, o app da Apple para versões de teste. São 100 vagas. Faça também a pré-encomenda na App Store, assim no dia 20 de janeiro ele já estará pronto.", iosBeta: "Entrar no beta", iosPreorder: "Pré-encomendar grátis",
+            title: "Jogue antes de todo mundo", lead: "Deixe seu nome e eu envio o convite para a versão de teste antes do lançamento.",
             fName: "Nome", fEmail: "E-mail", fDevice: "Qual celular você usa?", fSend: "Quero me inscrever",
             fLegal: "Enviamos um e-mail para confirmar a inscrição. Você pode cancelar quando quiser com um clique. Sem spam e sem repassar seus dados a ninguém.",
             fPrivacy: "Privacidade", doneTitle: "Quase lá!", ok: "OK",
@@ -219,12 +238,14 @@
     };
     var box = document.getElementById('signup'), form = box.querySelector('form');
     var msg = box.querySelector('.msg'), send = form.querySelector('.send'), lang = 'en';
-    function close() { box.classList.remove('open', 'sent'); }
+    function close() { box.classList.remove('open', 'sent', 'iphone'); }
     function err(k) { msg.textContent = T[lang][k]; }
     window.hnOpenSignup = function (code) {
       lang = T[code] ? code : 'en';
       box.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T[lang][el.getAttribute('data-t')]; });
       box.querySelector('.legal a').href = T[lang].privacy;
+      document.getElementById('suBeta').href = TESTFLIGHT_URL;
+      document.getElementById('suPreorder').href = APP_STORE_URL;
       msg.textContent = '';
       box.classList.remove('sent'); box.classList.add('open');
     };
@@ -239,6 +260,7 @@
       if (!name) return err('eName');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err('eEmail');
       if (!dev) return err('eDevice');
+      box.classList.toggle('iphone', dev.value === 'iPhone');
       if (document.getElementById('suWebsite').value) { box.classList.add('sent'); return; }
       var data = new FormData();
       data.append('NOME', name);
