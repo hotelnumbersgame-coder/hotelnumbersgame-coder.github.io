@@ -34,11 +34,69 @@
                  border: 4px solid rgba(201,160,78,.3); border-top-color: #C9A04E;
                  animation: spin 0.9s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
+    /* Beta sign-up (Leo, 24 December): a page of the book over the game,
+       real form fields, sent to the same Brevo form as the site had. */
+    #signup { position: fixed; inset: 0; z-index: 20; display: none; align-items: center;
+              justify-content: center; background: rgba(20,12,7,.72); padding: 16px; }
+    #signup.open { display: flex; }
+    #signup .page { position: relative; width: 100%; max-width: 380px; max-height: 100%; overflow: auto;
+                    background: #F6EBD3; border: 9px solid #5B2F1E; border-radius: 10px;
+                    padding: 22px 20px 18px; color: #2A1C13; font: 600 15px/1.35 Georgia, serif;
+                    box-shadow: 0 10px 30px rgba(0,0,0,.6); }
+    #signup h2 { margin: 0 0 6px; font: 800 24px Georgia, serif; text-align: center; }
+    #signup p.lead { margin: 0 0 14px; text-align: center; font-style: italic; color: #3D2A1C; }
+    #signup label.f { display: block; font: 800 12px system-ui, sans-serif; letter-spacing: 1px;
+                      text-transform: uppercase; color: #7A5634; margin: 10px 0 4px; }
+    #signup input[type=text], #signup input[type=email] {
+      width: 100%; box-sizing: border-box; font: 16px system-ui, sans-serif; padding: 10px 12px;
+      border: 2px solid #2A1C13; border-radius: 10px; background: #FFFDF6; color: #2A1C13; }
+    #signup fieldset { border: 0; padding: 0; margin: 12px 0 0; }
+    #signup fieldset label { margin-right: 18px; font: 700 15px system-ui, sans-serif; }
+    #signup .hp { position: absolute; left: -9999px; }
+    #signup button.send { display: block; width: 100%; margin-top: 16px; padding: 14px; border-radius: 30px;
+                          border: 2.5px solid #2A1C13; box-shadow: 0 5px 0 #2A1C13; background: #13797C;
+                          color: #fff; font: 900 18px system-ui, sans-serif; letter-spacing: .5px; cursor: pointer; }
+    #signup button.send:disabled { opacity: .6; }
+    #signup .close { position: absolute; top: 6px; right: 10px; border: 0; background: none;
+                     font: 800 26px system-ui, sans-serif; color: #7A5634; cursor: pointer; }
+    #signup .msg { min-height: 18px; margin-top: 10px; color: #B8352B; font: 700 14px system-ui, sans-serif; text-align: center; }
+    #signup .legal { font: 12px/1.4 system-ui, sans-serif; color: #7A5634; margin: 10px 0 0; text-align: center; }
+    #signup .legal a { color: #13797C; }
+    #signup .done { display: none; text-align: center; }
+    #signup.sent form { display: none; }
+    #signup.sent .done { display: block; }
   </style>
 </head>
 <body>
   <div id="loading">Hotel Numbers<i></i></div>
   <div id="game"></div>
+  <div id="signup" role="dialog" aria-modal="true">
+    <div class="page">
+      <button class="close" type="button" aria-label="Close">×</button>
+      <form novalidate>
+        <h2 data-t="title"></h2>
+        <p class="lead" data-t="lead"></p>
+        <label class="f" for="suName" data-t="fName"></label>
+        <input type="text" id="suName" autocomplete="given-name" maxlength="60">
+        <label class="f" for="suEmail" data-t="fEmail"></label>
+        <input type="email" id="suEmail" autocomplete="email" inputmode="email" maxlength="120">
+        <fieldset>
+          <label class="f" style="margin-top:0" data-t="fDevice"></label>
+          <label><input type="radio" name="suDevice" value="iPhone"> iPhone</label>
+          <label><input type="radio" name="suDevice" value="Android"> Android</label>
+        </fieldset>
+        <input class="hp" type="text" id="suWebsite" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="send" type="submit" data-t="fSend"></button>
+        <div class="msg" role="alert"></div>
+        <p class="legal"><span data-t="fLegal"></span> <a target="_blank" rel="noopener" data-t="fPrivacy"></a></p>
+      </form>
+      <div class="done">
+        <h2 data-t="doneTitle"></h2>
+        <p data-t="doneText"></p>
+        <button class="send" type="button" data-t="ok"></button>
+      </div>
+    </div>
+  </div>
   <video id="cam" autoplay muted playsinline></video>
   <button id="camBtn" title="Camera">📷</button>
   <script>
@@ -107,6 +165,95 @@
 
     // The game draws inside #game, so the face can sit beside it.
     window._camAutoStart = mode ? start : null;
+  })();
+  </script>
+  <script>
+  // Beta sign-up, opened by the game (hnOpenSignup) after a challenge.
+  // Same Brevo form and fields as the site's sign-up of 8 December:
+  // ANTEPRIMA=1 because this is the beta, double opt-in by Brevo.
+  (function () {
+    var BREVO_FORM_URL = "https://540be477.sibforms.com/serve/MUIFAP4fASIVSypEvxgTF8DTtZrEaw1bau6ZCR9YEwcUWm6pu1JDWxyz8a3xnH3ZwwDszsL3-KobySKqJ0gfn9e5ls7rt-JIIW0wfPyxQQ9Q_bbIZQO6ZCW-3Bwn5cXmMlAtVppNvKkucu6eo0Na8CQl_3ekPB6Fe-XJjnzrDH9VUqWK-4jNI3YjBWdu60550BW0hijZQQFSu7iqvA==";
+    var T = {
+      it: { title: "Provalo prima di tutti", lead: "Lasciami il tuo nome e ti mando l'invito alla versione di prova, prima dell'uscita.",
+            fName: "Nome", fEmail: "Email", fDevice: "Che telefono usi?", fSend: "Iscrivimi",
+            fLegal: "Ti mandiamo un'email per confermare l'iscrizione. Puoi cancellarti quando vuoi con un clic. Niente spam e nessuna cessione a terzi.",
+            fPrivacy: "Privacy", doneTitle: "Quasi fatto!", ok: "OK",
+            doneText: "Ti ho mandato un'email: apri il link che c'è dentro per confermare. Se non la trovi, guarda nella cartella spam o promozioni.",
+            eName: "Scrivi il tuo nome.", eEmail: "Controlla l'indirizzo email.", eDevice: "Scegli iPhone o Android.",
+            eNet: "Qualcosa non ha funzionato. Riprova tra un attimo.", privacy: "../privacy.html#lista" },
+      en: { title: "Play it before everyone", lead: "Leave me your name and I'll send you an invite to the test version before release.",
+            fName: "First name", fEmail: "Email", fDevice: "Which phone do you use?", fSend: "Sign me up",
+            fLegal: "We'll send you an email to confirm your sign-up. You can unsubscribe at any time with one click. No spam, and we never pass your details on.",
+            fPrivacy: "Privacy", doneTitle: "Almost done!", ok: "OK",
+            doneText: "I've sent you an email: open the link inside to confirm. If you can't find it, check your spam or promotions folder.",
+            eName: "Please enter your first name.", eEmail: "Please check your email address.", eDevice: "Please choose iPhone or Android.",
+            eNet: "Something went wrong. Please try again in a moment.", privacy: "../privacy-en.html#lista" },
+      fr: { title: "Joue avant tout le monde", lead: "Laisse-moi ton prénom et je t'enverrai une invitation à la version de test avant la sortie.",
+            fName: "Prénom", fEmail: "E-mail", fDevice: "Quel téléphone utilises-tu ?", fSend: "Je m'inscris",
+            fLegal: "Nous t'envoyons un e-mail pour confirmer ton inscription. Tu peux te désinscrire à tout moment en un clic. Pas de spam, et tes données ne sont jamais cédées.",
+            fPrivacy: "Confidentialité", doneTitle: "Presque fini !", ok: "OK",
+            doneText: "Je t'ai envoyé un e-mail : ouvre le lien qu'il contient pour confirmer. Si tu ne le trouves pas, regarde dans les spams ou les promotions.",
+            eName: "Indique ton prénom.", eEmail: "Vérifie ton adresse e-mail.", eDevice: "Choisis iPhone ou Android.",
+            eNet: "Un problème est survenu. Réessaie dans un instant.", privacy: "../privacy-fr.html#lista" },
+      es: { title: "Pruébalo antes que nadie", lead: "Déjame tu nombre y te enviaré la invitación a la versión de prueba antes de que salga.",
+            fName: "Nombre", fEmail: "Correo electrónico", fDevice: "¿Qué teléfono usas?", fSend: "Apúntame",
+            fLegal: "Te enviamos un correo para confirmar la suscripción. Puedes darte de baja cuando quieras con un clic. Nada de spam y nunca cedemos tus datos.",
+            fPrivacy: "Privacidad", doneTitle: "¡Casi listo!", ok: "OK",
+            doneText: "Te he enviado un correo: abre el enlace que contiene para confirmar. Si no lo encuentras, mira en spam o promociones.",
+            eName: "Escribe tu nombre.", eEmail: "Revisa la dirección de correo.", eDevice: "Elige iPhone o Android.",
+            eNet: "Algo ha fallado. Inténtalo de nuevo en un momento.", privacy: "../privacy-es.html#lista" },
+      de: { title: "Spiel es vor allen anderen", lead: "Gib mir deinen Vornamen, und ich schicke dir vor dem Start eine Einladung zur Testversion.",
+            fName: "Vorname", fEmail: "E-Mail", fDevice: "Welches Handy nutzt du?", fSend: "Eintragen",
+            fLegal: "Wir schicken dir eine E-Mail, um die Anmeldung zu bestätigen. Du kannst dich jederzeit mit einem Klick abmelden. Kein Spam, keine Weitergabe an Dritte.",
+            fPrivacy: "Datenschutz", doneTitle: "Fast geschafft!", ok: "OK",
+            doneText: "Ich habe dir eine E-Mail geschickt: Öffne den Link darin, um zu bestätigen. Wenn du sie nicht findest, schau im Spam- oder Werbeordner nach.",
+            eName: "Bitte gib deinen Vornamen ein.", eEmail: "Bitte prüfe deine E-Mail-Adresse.", eDevice: "Bitte wähle iPhone oder Android.",
+            eNet: "Etwas hat nicht geklappt. Bitte versuch es gleich noch einmal.", privacy: "../privacy-de.html#lista" },
+      pt: { title: "Jogue antes de todo mundo", lead: "Deixe seu nome e eu envio o convite para a versão de teste antes do lançamento.",
+            fName: "Nome", fEmail: "E-mail", fDevice: "Qual celular você usa?", fSend: "Quero me inscrever",
+            fLegal: "Enviamos um e-mail para confirmar a inscrição. Você pode cancelar quando quiser com um clique. Sem spam e sem repassar seus dados a ninguém.",
+            fPrivacy: "Privacidade", doneTitle: "Quase lá!", ok: "OK",
+            doneText: "Enviei um e-mail: abra o link que está nele para confirmar. Se não encontrar, olhe no spam ou em promoções.",
+            eName: "Escreva seu nome.", eEmail: "Confira o endereço de e-mail.", eDevice: "Escolha iPhone ou Android.",
+            eNet: "Algo deu errado. Tente de novo daqui a pouco.", privacy: "../privacy-pt.html#lista" }
+    };
+    var box = document.getElementById('signup'), form = box.querySelector('form');
+    var msg = box.querySelector('.msg'), send = form.querySelector('.send'), lang = 'en';
+    function close() { box.classList.remove('open', 'sent'); }
+    function err(k) { msg.textContent = T[lang][k]; }
+    window.hnOpenSignup = function (code) {
+      lang = T[code] ? code : 'en';
+      box.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T[lang][el.getAttribute('data-t')]; });
+      box.querySelector('.legal a').href = T[lang].privacy;
+      msg.textContent = '';
+      box.classList.remove('sent'); box.classList.add('open');
+    };
+    box.querySelector('.close').onclick = close;
+    box.querySelector('.done .send').onclick = close;
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('suName').value.trim();
+      var email = document.getElementById('suEmail').value.trim();
+      var dev = form.querySelector('input[name="suDevice"]:checked');
+      if (!name) return err('eName');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err('eEmail');
+      if (!dev) return err('eDevice');
+      if (document.getElementById('suWebsite').value) { box.classList.add('sent'); return; }
+      var data = new FormData();
+      data.append('NOME', name);
+      data.append('EMAIL', email);
+      data.append('ANTEPRIMA', '1');
+      data.append('TELEFONO[]', dev.value === 'iPhone' ? 'Apple' : 'Android');
+      data.append('LINGUA[]', lang.toUpperCase());
+      data.append('email_address_check', '');
+      data.append('locale', lang);
+      send.disabled = true;
+      fetch(BREVO_FORM_URL, { method: 'POST', body: data, mode: 'no-cors' })
+        .then(function () { box.classList.add('sent'); })
+        .catch(function () { err('eNet'); })
+        .finally(function () { send.disabled = false; });
+    });
   })();
   </script>
   <script src="flutter_bootstrap.js" async></script>
