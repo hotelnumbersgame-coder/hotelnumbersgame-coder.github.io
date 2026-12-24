@@ -49,6 +49,8 @@ _flutter.loader.load({
       hostElement: document.getElementById('game'),
     });
     await appRunner.runApp();
+    var loading = document.getElementById('loading');
+    if (loading) loading.remove();
     if (window._camAutoStart) window._camAutoStart();
   },
 });
