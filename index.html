@@ -124,6 +124,51 @@
   .get h2 { color: #fff; font-size: clamp(26px, 4vw, 32px); margin-bottom: 8px; }
   .get p.sub { margin: 0 auto 22px; max-width: 460px; color: #d9cdb4; }
 
+  /* bottoni sotto i tasti degli store: gioca subito e beta */
+  .quick { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
+  .btn.line { background: transparent; color: #fff; border: 2px solid var(--gold-2); box-shadow: none; padding: 15px 24px; }
+  .btn.line:hover { background: rgba(255,255,255,.08); }
+
+  /* provalo subito + beta */
+  .try { background: var(--paper-2); }
+  .try .two { align-items: stretch; }
+  .try .box { border-radius: 20px; padding: 32px 24px 28px; box-shadow: 0 24px 50px -28px rgba(80,55,20,.5); }
+  .try .box h2 { font-size: clamp(24px, 3.6vw, 30px); margin-bottom: 10px; }
+  .try .playbox { background: var(--teal); color: #f3ead8; display: flex; flex-direction: column; }
+  .try .playbox h2 { color: #fff; }
+  .try .playbox p { margin: 0 0 22px; color: #d9cdb4; }
+  .try .playbox img { width: 100%; max-width: 190px; margin: 0 auto 22px; border-radius: 16px; border: 3px solid var(--gold); }
+  .try .playbox .btn { margin-top: auto; text-align: center; }
+  .try .formbox { background: #fffaf0; border: 1px solid var(--line); }
+  .try .formbox p.sub { color: var(--muted); margin: 0 0 20px; }
+  .req::after { content: " *"; color: #b5523b; }
+  label.f { display: block; font-size: 14px; color: var(--teal); margin: 0 0 6px; letter-spacing: .02em; }
+  .field { margin-bottom: 16px; }
+  input[type=text], input[type=email] { width: 100%; font: 700 17px "Nunito", sans-serif; color: var(--ink);
+         padding: 14px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; }
+  input[type=text]:focus, input[type=email]:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,149,61,.2); }
+  .devices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border: 0; padding: 0; margin: 0 0 18px; }
+  .devices legend { font-size: 14px; color: var(--teal); margin-bottom: 6px; padding: 0; }
+  .devices label { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 10px; border: 1.5px solid var(--line);
+                   border-radius: 12px; background: #fff; cursor: pointer; }
+  .devices input { accent-color: var(--teal); width: 18px; height: 18px; margin: 0; }
+  .devices label:has(input:checked) { border-color: var(--teal); background: #eef5f4; }
+  .formbox .btn { width: 100%; font-size: 18px; text-align: center; }
+  .formbox .btn[disabled] { opacity: .6; cursor: default; }
+  .formbox .btn.ghost { background: #fff; color: var(--teal); border: 2px solid var(--teal); box-shadow: none; margin-top: 10px; }
+  .legal { font-size: 13px; color: var(--muted); margin: 14px 0 0; text-align: center; line-height: 1.5; }
+  .msg { display: none; border-radius: 12px; padding: 14px; margin-top: 14px; font-size: 15px; text-align: center; }
+  .msg.err { display: block; background: #fbe9e6; color: var(--err); }
+  .hp { position: absolute; left: -5000px; }
+  .done { display: none; text-align: center; }
+  .done img { width: 96px; margin: 0 auto 14px; }
+  .done h2 { margin-bottom: 10px; }
+  .done p { color: var(--muted); margin: 0 0 14px; }
+  .done .ios { display: none; padding-top: 14px; border-top: 2px dashed var(--line); }
+  .formbox.iphone .done .ios { display: block; }
+  .formbox.sent form, .formbox.sent .intro { display: none; }
+  .formbox.sent .done { display: block; }
+
   footer { background: var(--teal); color: #cfc3a8; padding: 36px 0 44px; font-size: 14px; }
   footer .wrap { display: grid; gap: 14px; text-align: center; }
   footer a { color: #f3ead8; }
@@ -170,6 +215,10 @@
       </div>
     </div>
     <p class="soon" data-t="heroSoon">Free to download</p>
+    <div class="quick">
+      <a class="btn playLink" href="gioca/?l=en" data-t="heroPlay">Play today's challenge</a>
+      <a class="btn line" href="#beta" data-t="heroBeta">Join the beta</a>
+    </div>
   </div>
 </div>
 
@@ -202,6 +251,55 @@
         <li><div class="n">3</div><div><strong data-t="p3t">Restore the Hotel Faro</strong><span data-t="p3">Spend the coins you earn to restore 20 rooms, from the lobby to the tennis court. Each restoration unlocks new ones.</span></div></li>
         <li><div class="n">4</div><div><strong data-t="p4t">A new challenge every day</strong><span data-t="p4">Every week there are 7 free challenges, one a day, with a special guest.</span></div></li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<section class="try" id="prova">
+  <div class="wrap two">
+    <div class="box playbox">
+      <p class="eyebrow" data-t="tryEyebrow">Try it now</p>
+      <h2 data-t="tryTitle">Play today's challenge in your browser</h2>
+      <p data-t="tryText">No download needed: it's the same board as the game, with a new challenge every day. You can also replay the ones from past weeks.</p>
+      <img class="boardShot" src="img/plancia_en.webp" alt="" width="720" height="1571" loading="lazy">
+      <a class="btn playLink" href="gioca/?l=en" data-t="heroPlay">Play today's challenge</a>
+    </div>
+    <div class="box formbox" id="beta">
+      <div class="intro">
+        <p class="eyebrow" data-t="betaEyebrow">Beta</p>
+        <h2 data-t="betaTitle">Play it before everyone</h2>
+        <p class="sub" data-t="betaLead">Leave me your name and I'll send you an invite to the test version before release.</p>
+      </div>
+      <form id="form" novalidate>
+        <div class="field">
+          <label class="f req" for="name" data-t="fName">First name</label>
+          <input type="text" id="name" autocomplete="given-name" maxlength="60" required>
+        </div>
+        <div class="field">
+          <label class="f req" for="email" data-t="fEmail">Email</label>
+          <input type="email" id="email" autocomplete="email" inputmode="email" maxlength="120" required>
+        </div>
+        <fieldset class="devices">
+          <legend class="req" data-t="fDevice">Which phone do you use?</legend>
+          <label><input type="radio" name="device" value="iPhone"> iPhone</label>
+          <label><input type="radio" name="device" value="Android"> Android</label>
+        </fieldset>
+        <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit" id="send" data-t="fSend">Sign me up</button>
+        <div class="msg" id="msg" role="alert"></div>
+        <p class="legal"><span data-t="fLegal">We'll send you an email to confirm your sign-up. You can unsubscribe at any time with one click. No spam, and we never pass your details on.</span>
+          <a id="privacyLink" href="privacy-en.html#lista" data-t="fPrivacy">Privacy</a></p>
+      </form>
+      <div class="done" aria-live="polite">
+        <img src="img/faro.webp" alt="" width="96" height="96">
+        <h2 data-t="doneTitle">Almost done!</h2>
+        <p data-t="doneText">I've sent you an email: open the link inside to confirm. If you can't find it, check your spam or promotions folder.</p>
+        <div class="ios">
+          <p data-t="iosText">On iPhone you can join the beta right now: it opens TestFlight, Apple's app for test versions. There are 100 places. Pre-order on the App Store too, so it's ready for you on 20 January.</p>
+          <a class="btn" id="betaLink" href="#" target="_blank" rel="noopener" data-t="iosBeta">Join the beta</a>
+          <a class="btn ghost appStoreLink" href="#" target="_blank" rel="noopener" data-t="iosPreorder">Pre-order free</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -267,9 +365,39 @@
 <script>
 /* Pagina App Store (preordine), senza paese: Apple apre lo store del paese di chi clicca */
 var APP_STORE_URL = "https://apps.apple.com/app/hotel-numbers/id6836293353";
+/* Link pubblico TestFlight (Leo, 24 dicembre), massimo 100 tester */
+var TESTFLIGHT_URL = "https://testflight.apple.com/join/Ypdkg6YW";
+/* Stesso modulo Brevo della pagina /gioca/: ANTEPRIMA=1 perché è la beta, doppia conferma */
+var BREVO_FORM_URL = "https://540be477.sibforms.com/serve/MUIFAP4fASIVSypEvxgTF8DTtZrEaw1bau6ZCR9YEwcUWm6pu1JDWxyz8a3xnH3ZwwDszsL3-KobySKqJ0gfn9e5ls7rt-JIIW0wfPyxQQ9Q_bbIZQO6ZCW-3Bwn5cXmMlAtVppNvKkucu6eo0Na8CQl_3ekPB6Fe-XJjnzrDH9VUqWK-4jNI3YjBWdu60550BW0hijZQQFSu7iqvA==";
 
 var T = {
   it: {
+    heroPlay: "Gioca la sfida di oggi",
+    heroBeta: "Entra nella beta",
+    tryEyebrow: "Provalo subito",
+    tryTitle: "Gioca la sfida di oggi nel browser",
+    tryText: "Non serve scaricare niente: è la stessa plancia del gioco, con una sfida nuova ogni giorno. Puoi rigiocare anche quelle delle settimane passate.",
+    betaEyebrow: "Beta",
+    betaTitle: "Provalo prima di tutti",
+    betaLead: "Lasciami il tuo nome e ti mando l'invito alla versione di prova, prima dell'uscita.",
+    fName: "Nome",
+    fEmail: "Email",
+    fDevice: "Che telefono usi?",
+    fSend: "Iscrivimi",
+    fLegal: "Ti mandiamo un'email per confermare l'iscrizione. Puoi cancellarti quando vuoi con un clic. Niente spam e nessuna cessione a terzi.",
+    fPrivacy: "Privacy",
+    privacy: "privacy.html#lista",
+    doneTitle: "Quasi fatto!",
+    doneText: "Ti ho mandato un'email: apri il link che c'è dentro per confermare. Se non la trovi, guarda nella cartella spam o promozioni.",
+    iosText: "Con iPhone puoi entrare subito nella beta: si apre TestFlight, l'app di Apple per le versioni di prova. I posti sono 100. Preordina anche dall'App Store, così il 20 gennaio lo trovi già pronto.",
+    iosBeta: "Entra nella beta",
+    iosPreorder: "Preordina gratis",
+    eName: "Scrivi il tuo nome.",
+    eEmail: "Controlla l'indirizzo email.",
+    eDevice: "Scegli iPhone o Android.",
+    eNet: "Qualcosa non ha funzionato. Riprova tra un attimo.",
+    confTitle: "Iscrizione confermata!",
+    confText: "Grazie, sei nella lista. Ti scrivo presto con l'invito alla beta.",
     heroSoon: "Gratis da scaricare",
     tagIos: "Dal 20 gennaio",
     badgeIos: "Preordina su",
@@ -296,6 +424,32 @@ var T = {
     terms: "terms.html", footTerms: "Condizioni d'uso"
   },
   en: {
+    heroPlay: "Play today's challenge",
+    heroBeta: "Join the beta",
+    tryEyebrow: "Try it now",
+    tryTitle: "Play today's challenge in your browser",
+    tryText: "No download needed: it's the same board as the game, with a new challenge every day. You can also replay the ones from past weeks.",
+    betaEyebrow: "Beta",
+    betaTitle: "Play it before everyone",
+    betaLead: "Leave me your name and I'll send you an invite to the test version before release.",
+    fName: "First name",
+    fEmail: "Email",
+    fDevice: "Which phone do you use?",
+    fSend: "Sign me up",
+    fLegal: "We'll send you an email to confirm your sign-up. You can unsubscribe at any time with one click. No spam, and we never pass your details on.",
+    fPrivacy: "Privacy",
+    privacy: "privacy-en.html#lista",
+    doneTitle: "Almost done!",
+    doneText: "I've sent you an email: open the link inside to confirm. If you can't find it, check your spam or promotions folder.",
+    iosText: "On iPhone you can join the beta right now: it opens TestFlight, Apple's app for test versions. There are 100 places. Pre-order on the App Store too, so it's ready for you on 20 January.",
+    iosBeta: "Join the beta",
+    iosPreorder: "Pre-order free",
+    eName: "Please enter your first name.",
+    eEmail: "Please check your email address.",
+    eDevice: "Please choose iPhone or Android.",
+    eNet: "Something went wrong. Please try again in a moment.",
+    confTitle: "You're confirmed!",
+    confText: "Thank you, you're on the list. I'll write to you soon with your beta invite.",
     heroSoon: "Free to download",
     tagIos: "From 20 January",
     badgeIos: "Pre-order on the",
@@ -322,6 +476,32 @@ var T = {
     terms: "terms-en.html", footTerms: "Terms of use"
   },
   fr: {
+    heroPlay: "Joue au défi du jour",
+    heroBeta: "Rejoindre la bêta",
+    tryEyebrow: "Essaie-le maintenant",
+    tryTitle: "Joue au défi du jour dans ton navigateur",
+    tryText: "Rien à télécharger : c'est le même plateau que dans le jeu, avec un nouveau défi chaque jour. Tu peux aussi rejouer ceux des semaines passées.",
+    betaEyebrow: "Bêta",
+    betaTitle: "Joue avant tout le monde",
+    betaLead: "Laisse-moi ton prénom et je t'enverrai une invitation à la version de test avant la sortie.",
+    fName: "Prénom",
+    fEmail: "E-mail",
+    fDevice: "Quel téléphone utilises-tu ?",
+    fSend: "Je m'inscris",
+    fLegal: "Nous t'envoyons un e-mail pour confirmer ton inscription. Tu peux te désinscrire à tout moment en un clic. Pas de spam, et tes données ne sont jamais cédées.",
+    fPrivacy: "Confidentialité",
+    privacy: "privacy-fr.html#lista",
+    doneTitle: "Presque fini !",
+    doneText: "Je t'ai envoyé un e-mail : ouvre le lien qu'il contient pour confirmer. Si tu ne le trouves pas, regarde dans les spams ou les promotions.",
+    iosText: "Sur iPhone, tu peux rejoindre la bêta tout de suite : ça ouvre TestFlight, l'app d'Apple pour les versions de test. Il y a 100 places. Précommande aussi sur l'App Store, pour l'avoir prêt le 20 janvier.",
+    iosBeta: "Rejoindre la bêta",
+    iosPreorder: "Précommander gratuitement",
+    eName: "Indique ton prénom.",
+    eEmail: "Vérifie ton adresse e-mail.",
+    eDevice: "Choisis iPhone ou Android.",
+    eNet: "Un problème est survenu. Réessaie dans un instant.",
+    confTitle: "Inscription confirmée !",
+    confText: "Merci, tu es sur la liste. Je t'écris bientôt avec ton invitation à la bêta.",
     heroSoon: "Téléchargement gratuit",
     tagIos: "Dès le 20 janvier",
     badgeIos: "Précommander sur l'",
@@ -348,6 +528,32 @@ var T = {
     terms: "terms-fr.html", footTerms: "Conditions d'utilisation"
   },
   es: {
+    heroPlay: "Juega el reto de hoy",
+    heroBeta: "Apúntate a la beta",
+    tryEyebrow: "Pruébalo ya",
+    tryTitle: "Juega el reto de hoy en el navegador",
+    tryText: "No hace falta descargar nada: es el mismo tablero del juego, con un reto nuevo cada día. También puedes volver a jugar los de semanas anteriores.",
+    betaEyebrow: "Beta",
+    betaTitle: "Pruébalo antes que nadie",
+    betaLead: "Déjame tu nombre y te enviaré la invitación a la versión de prueba antes de que salga.",
+    fName: "Nombre",
+    fEmail: "Correo electrónico",
+    fDevice: "¿Qué teléfono usas?",
+    fSend: "Apúntame",
+    fLegal: "Te enviamos un correo para confirmar la suscripción. Puedes darte de baja cuando quieras con un clic. Nada de spam y nunca cedemos tus datos.",
+    fPrivacy: "Privacidad",
+    privacy: "privacy-es.html#lista",
+    doneTitle: "¡Casi listo!",
+    doneText: "Te he enviado un correo: abre el enlace que contiene para confirmar. Si no lo encuentras, mira en spam o promociones.",
+    iosText: "Con iPhone puedes entrar ya en la beta: se abre TestFlight, la app de Apple para versiones de prueba. Hay 100 plazas. Resérvalo también en la App Store y el 20 de enero lo tendrás listo.",
+    iosBeta: "Entrar en la beta",
+    iosPreorder: "Reservar gratis",
+    eName: "Escribe tu nombre.",
+    eEmail: "Revisa la dirección de correo.",
+    eDevice: "Elige iPhone o Android.",
+    eNet: "Algo ha fallado. Inténtalo de nuevo en un momento.",
+    confTitle: "¡Suscripción confirmada!",
+    confText: "Gracias, ya estás en la lista. Pronto te escribo con la invitación a la beta.",
     heroSoon: "Gratis para descargar",
     tagIos: "Desde el 20 de enero",
     badgeIos: "Resérvalo en el",
@@ -374,6 +580,32 @@ var T = {
     terms: "terms-es.html", footTerms: "Condiciones de uso"
   },
   de: {
+    heroPlay: "Spiel die Aufgabe des Tages",
+    heroBeta: "Zur Beta anmelden",
+    tryEyebrow: "Jetzt ausprobieren",
+    tryTitle: "Spiel die Aufgabe des Tages im Browser",
+    tryText: "Ganz ohne Download: Es ist dasselbe Spielfeld wie im Spiel, mit einer neuen Aufgabe jeden Tag. Du kannst auch die der vergangenen Wochen nochmal spielen.",
+    betaEyebrow: "Beta",
+    betaTitle: "Spiel es vor allen anderen",
+    betaLead: "Gib mir deinen Vornamen, und ich schicke dir vor dem Start eine Einladung zur Testversion.",
+    fName: "Vorname",
+    fEmail: "E-Mail",
+    fDevice: "Welches Handy nutzt du?",
+    fSend: "Eintragen",
+    fLegal: "Wir schicken dir eine E-Mail, um die Anmeldung zu bestätigen. Du kannst dich jederzeit mit einem Klick abmelden. Kein Spam, keine Weitergabe an Dritte.",
+    fPrivacy: "Datenschutz",
+    privacy: "privacy-de.html#lista",
+    doneTitle: "Fast geschafft!",
+    doneText: "Ich habe dir eine E-Mail geschickt: Öffne den Link darin, um zu bestätigen. Wenn du sie nicht findest, schau im Spam- oder Werbeordner nach.",
+    iosText: "Mit dem iPhone kannst du sofort in die Beta: Es öffnet sich TestFlight, Apples App für Testversionen. Es gibt 100 Plätze. Bestell es auch im App Store vor, dann ist es am 20. Januar bereit.",
+    iosBeta: "Zur Beta",
+    iosPreorder: "Gratis vorbestellen",
+    eName: "Bitte gib deinen Vornamen ein.",
+    eEmail: "Bitte prüfe deine E-Mail-Adresse.",
+    eDevice: "Bitte wähle iPhone oder Android.",
+    eNet: "Etwas hat nicht geklappt. Bitte versuch es gleich noch einmal.",
+    confTitle: "Anmeldung bestätigt!",
+    confText: "Danke, du stehst auf der Liste. Ich schreibe dir bald mit deiner Einladung zur Beta.",
     heroSoon: "Kostenlos herunterladen",
     tagIos: "Ab 20. Januar",
     badgeIos: "Vorbestellen im",
@@ -400,6 +632,32 @@ var T = {
     terms: "terms-de.html", footTerms: "Nutzungsbedingungen"
   },
   pt: {
+    heroPlay: "Jogue o desafio de hoje",
+    heroBeta: "Entrar no beta",
+    tryEyebrow: "Experimente agora",
+    tryTitle: "Jogue o desafio de hoje no navegador",
+    tryText: "Não precisa baixar nada: é o mesmo tabuleiro do jogo, com um desafio novo todo dia. Você também pode jogar de novo os das semanas anteriores.",
+    betaEyebrow: "Beta",
+    betaTitle: "Jogue antes de todo mundo",
+    betaLead: "Deixe seu nome e eu envio o convite para a versão de teste antes do lançamento.",
+    fName: "Nome",
+    fEmail: "E-mail",
+    fDevice: "Qual celular você usa?",
+    fSend: "Quero me inscrever",
+    fLegal: "Enviamos um e-mail para confirmar a inscrição. Você pode cancelar quando quiser com um clique. Sem spam e sem repassar seus dados a ninguém.",
+    fPrivacy: "Privacidade",
+    privacy: "privacy-pt.html#lista",
+    doneTitle: "Quase lá!",
+    doneText: "Enviei um e-mail: abra o link que está nele para confirmar. Se não encontrar, olhe no spam ou em promoções.",
+    iosText: "No iPhone você já pode entrar no beta: abre o TestFlight, o app da Apple para versões de teste. São 100 vagas. Faça também a pré-encomenda na App Store, assim no dia 20 de janeiro ele já estará pronto.",
+    iosBeta: "Entrar no beta",
+    iosPreorder: "Pré-encomendar grátis",
+    eName: "Escreva seu nome.",
+    eEmail: "Confira o endereço de e-mail.",
+    eDevice: "Escolha iPhone ou Android.",
+    eNet: "Algo deu errado. Tente de novo daqui a pouco.",
+    confTitle: "Inscrição confirmada!",
+    confText: "Obrigado, você está na lista. Em breve te escrevo com o convite para o beta.",
     heroSoon: "Grátis para baixar",
     tagIos: "A partir de 20 de janeiro",
     badgeIos: "Reserve na",
@@ -442,6 +700,10 @@ function setLang(l) {
   document.querySelectorAll(".appStoreLink").forEach(function (a) { a.href = APP_STORE_URL; });
   document.getElementById("termsLink").href = t.terms;
   document.getElementById("boardShot").src = "img/plancia_" + l + ".webp";
+  document.querySelectorAll(".boardShot").forEach(function (im) { im.src = "img/plancia_" + l + ".webp"; });
+  document.querySelectorAll(".playLink").forEach(function (a) { a.href = "gioca/?l=" + l; });
+  document.getElementById("betaLink").href = TESTFLIGHT_URL;
+  document.getElementById("privacyLink").href = t.privacy;
   document.getElementById("lang").value = l;
   try { localStorage.setItem("hn_lang", l); } catch (e) {}
 }
@@ -455,6 +717,50 @@ function setLang(l) {
   document.getElementById("lang").addEventListener("change", function (e) { setLang(e.target.value); });
 })();
 
+/* Brevo, dopo la conferma dell'email, rimanda a /?confermato=1 */
+var confirmed = new URLSearchParams(location.search).has("confermato");
+function showConfirmed() {
+  if (!confirmed) return;
+  var c = document.getElementById("beta");
+  c.classList.add("sent");
+  c.querySelector(".done h2").textContent = T[current].confTitle;
+  c.querySelector(".done p").textContent = T[current].confText;
+}
+showConfirmed();
+if (confirmed) { document.getElementById("lang").addEventListener("change", showConfirmed); setTimeout(function () { document.getElementById("beta").scrollIntoView(); }, 50); }
+
+(function form() {
+  var box = document.getElementById("beta");
+  var f = document.getElementById("form"), msg = document.getElementById("msg"), btn = document.getElementById("send");
+  function err(k) { msg.textContent = T[current][k]; msg.className = "msg err"; }
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    msg.className = "msg";
+    var name = document.getElementById("name").value.trim();
+    var email = document.getElementById("email").value.trim();
+    var dev = f.querySelector('input[name="device"]:checked');
+    if (!name) return err("eName");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err("eEmail");
+    if (!dev) return err("eDevice");
+    box.classList.toggle("iphone", dev.value === "iPhone");
+    if (document.getElementById("website").value) { box.classList.add("sent"); return; }
+
+    var data = new FormData();
+    data.append("NOME", name);
+    data.append("EMAIL", email);
+    data.append("ANTEPRIMA", "1");
+    data.append("TELEFONO[]", dev.value === "iPhone" ? "Apple" : "Android");
+    data.append("LINGUA[]", current.toUpperCase());
+    data.append("email_address_check", "");
+    data.append("locale", current);
+
+    btn.disabled = true;
+    fetch(BREVO_FORM_URL, { method: "POST", body: data, mode: "no-cors" })
+      .then(function () { box.classList.add("sent"); })
+      .catch(function () { err("eNet"); })
+      .finally(function () { btn.disabled = false; });
+  });
+})();
 </script>
 </body>
 </html>
