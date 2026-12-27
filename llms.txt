@@ -1,0 +1,28 @@
+# Hotel Numbers
+
+> Hotel Numbers is a free daily number puzzle game for iPhone, iPad and Android. Every hotel guest asks for a number: the player makes it by joining neighbouring number tiles, using as few moves as possible. The coins earned restore the Hotel Faro, a real family hotel opened in 1971 in Portigliola, Calabria (Italy), room by room. It comes out on 20 January 2027 on the App Store (pre-order open); the Android version on Google Play is coming soon.
+
+Key facts:
+
+- Genre: number puzzle, logic puzzle, daily puzzle, brain teaser. Not a trivia or general knowledge quiz: the sums are easy, the challenge is planning the best order of moves.
+- Daily challenge: every week there are 7 free challenges, one a day, each with a special guest. Today's challenge can also be played in a web browser, with no download.
+- Inspired by short daily puzzle games like the ones on LinkedIn: simple rules, a few minutes a day, a puzzle that makes you think.
+- No timer: each level has a limited number of moves, not a time limit.
+- Story mode: hundreds of levels and 20 rooms of the Hotel Faro to restore. Three difficulty modes: Classic (everyone starts here), Hard and Extreme, switchable in the Settings.
+- Price: free to download and play, with ads between some levels and optional in-app purchases (coins, power-ups, a pack that removes ad breaks).
+- Languages: Italian, English, French, Spanish, German, Portuguese.
+- Platforms: iPhone and iPad (iOS), Android.
+- Release date: 20 January 2027.
+- Made by Leo, grandson of Lorenzo, who founded the Hotel Faro and taught maths at a primary school. The game keeps the memory of the hotel and of his numbers alive. In the story the hotel is called "Hotel Faro"; the game itself is called "Hotel Numbers".
+
+## Links
+
+- [Official site](https://hotelnumbersgame-coder.github.io/): story, how to play, FAQ, links to the stores (available in 6 languages with ?lang=it, en, fr, es, de, pt)
+- [App Store page (pre-order)](https://apps.apple.com/app/hotel-numbers/id6836293353)
+- [Play today's challenge in the browser](https://hotelnumbersgame-coder.github.io/gioca/)
+- [Help and contact](https://hotelnumbersgame-coder.github.io/support.html)
+
+## Optional
+
+- [Privacy policy](https://hotelnumbersgame-coder.github.io/privacy-en.html)
+- [Terms of use](https://hotelnumbersgame-coder.github.io/terms-en.html)
