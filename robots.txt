@@ -1,0 +1,7 @@
+# Hotel Numbers - search engines and AI assistants are welcome to read this site.
+# The browser game in /gioca/ and the shared challenge links in /sfida/ use
+# <meta name="robots" content="noindex"> so they don't show up in results.
+User-agent: *
+Allow: /
+
+Sitemap: https://hotelnumbersgame-coder.github.io/sitemap.xml
